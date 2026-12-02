@@ -4,7 +4,6 @@ Prototipo interactivo de la Fase 2 (Ingeniería Web · Tema 3 · Grupo 1SF133).
 
 **Prototipo en línea:** https://jorgeli1.github.io/Prototipo-Gestion-de-tutorias-academicas/
 
-## Cómo usarlo
 
 Abre `index.html` en el navegador (necesita internet para Tailwind, la fuente Inter y los íconos).
 Entra desde "Iniciar sesión" con una cuenta de prueba (contraseña de todas: `123`):
