@@ -15,7 +15,6 @@ Este repositorio contiene tanto el **prototipo inicial** de validación de flujo
 - **`sistema-tutorias/`** *(Versión de producción - Fase 4)*: Aplicación web completa desarrollada en **PHP 8.1+** y **MySQL 8 / MariaDB** (22 tablas). Implementa autenticación real con contraseñas cifradas (`bcrypt`), sesiones, protección CSRF, control de acceso por rol y validación en servidor de todas las reglas de negocio.
 - **`Fase3-Frontend/`** *(Frontend estático - Fase 3)*: Implementación de las 58 pantallas en HTML5 semántico, hoja de estilos modular propia (`estilos.css`) y JavaScript nativo (`app.js`) con diseño *responsive* y accesibilidad WCAG 2.1 AA.
 - **`Prototipo-Gestion-de-tutorias-academicas/`** *(Prototipo - Fase 2)*: Prototipo inicial de una sola página construido con Tailwind CSS (CDN) y JavaScript para validar la navegación y los flujos de usuario.
-- **`herramientas/`**: Scripts auxiliares en Python para generar la versión estática (`exportar_fase3.py`) y ejecutar pruebas automatizadas de flujos (`prueba_flujos.py`).
 
 ## Cuentas de prueba
 
