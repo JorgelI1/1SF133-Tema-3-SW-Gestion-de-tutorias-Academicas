@@ -1,4 +1,4 @@
-# Sistema de Gestión de Tutorías Académicas · Fase 4
+# Sistema de Gestión de Tutorías Académicas · SOLO PARA HOST LOCAL
 
 Aplicación web en PHP y MySQL del Tema 3 (Ingeniería Web · Grupo 1SF133 · UTP).
 Es la versión conectada a base de datos de la interfaz que se entregó en la Fase 3.
