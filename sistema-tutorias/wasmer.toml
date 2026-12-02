@@ -1,0 +1,21 @@
+[package]
+name = "tu-usuario/utp-tutorias"
+version = "0.1.0"
+description = "Sistema de gestión de tutorías académicas UTP"
+
+[dependencies]
+"php/php" = "^8.3"
+
+[fs]
+"/app" = "."
+
+[[command]]
+name = "server"
+module = "php/php:php"
+runner = "wasi"
+
+[command.annotations.wasi]
+main-args = ["-S", "0.0.0.0:8080", "-t", "/app"]
+
+[[capability]]
+name = "http-server"
