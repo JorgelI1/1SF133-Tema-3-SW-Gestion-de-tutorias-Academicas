@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es" data-modo="estatico">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Fase 3: versión estática del frontend (sin base de datos) -->
+    <title>Catálogos · UTP Tutorías</title>
+    <meta name="description" content="Sistema de Gestión de Tutorías Académicas de la Facultad de Ingeniería de Sistemas Computacionales, UTP.">
+    <meta name="theme-color" content="#4f46e5">
+    <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+    <link rel="stylesheet" href="../assets/css/estilos.css">
+    <script src="../assets/js/app.js" defer></script>
+</head>
+<body class="app">
+<a class="saltar" href="#contenido">Saltar al contenido principal</a>
+
+<div class="app-marco">
+    <aside id="menu-lateral" class="menu-lateral" aria-label="Menú principal">
+        <div class="menu-marca">
+            <span class="logo" aria-hidden="true">UTP</span>
+            <span>UTP Tutorías</span>
+            <button type="button" class="boton-icono solo-movil menu-cerrar" data-cerrar-menu>
+                <i class="ph ph-x" aria-hidden="true"></i>
+                <span class="visualmente-oculto">Cerrar menú</span>
+            </button>
+        </div>
+        <p class="menu-rol">Administrador</p>
+        <nav aria-label="Secciones de administrador">
+            <ul>
+                                <li>
+                    <a href="inicio.html">
+                        <i class="ph ph-house" aria-hidden="true"></i>Inicio                    </a>
+                </li>
+                                <li>
+                    <a href="usuarios.html">
+                        <i class="ph ph-user-gear" aria-hidden="true"></i>Usuarios                    </a>
+                </li>
+                                <li>
+                    <a href="roles.html">
+                        <i class="ph ph-shield-check" aria-hidden="true"></i>Roles                    </a>
+                </li>
+                                <li>
+                    <a href="catalogos.html" aria-current="page">
+                        <i class="ph ph-folder" aria-hidden="true"></i>Catálogos                    </a>
+                </li>
+                                <li>
+                    <a href="parametros.html">
+                        <i class="ph ph-sliders-horizontal" aria-hidden="true"></i>Parámetros                    </a>
+                </li>
+                                <li>
+                    <a href="bitacora.html">
+                        <i class="ph ph-scroll" aria-hidden="true"></i>Bitácoras                    </a>
+                </li>
+                                <li>
+                    <a href="perfil.html">
+                        <i class="ph ph-user-circle" aria-hidden="true"></i>Mi perfil                    </a>
+                </li>
+                            </ul>
+        </nav>
+        <form class="menu-salir" method="post" action="../login.html" data-salir>            <button type="submit"><i class="ph ph-sign-out" aria-hidden="true"></i>Cerrar sesión</button>
+        </form>
+    </aside>
+    <div class="menu-fondo" data-cerrar-menu hidden></div>
+
+    <div class="app-principal">
+        <header class="barra-superior">
+            <button type="button" class="boton-icono solo-movil" aria-expanded="false" aria-controls="menu-lateral" data-abrir-menu>
+                <i class="ph ph-list" aria-hidden="true"></i>
+                <span class="visualmente-oculto">Abrir menú</span>
+            </button>
+            <div class="barra-titulo">
+                <nav class="migas" aria-label="Ruta de navegación">
+                    <ol>
+                                                <li>Administrador</li>
+                                                <li><a href="inicio.html">Inicio</a></li>
+                                                <li><span aria-current="page">Catálogos</span></li>
+                                            </ol>
+                </nav>
+                <h1>Catálogos</h1>
+            </div>
+
+            <div class="barra-usuario">
+                <div class="notificaciones">
+                    <button type="button" class="boton-icono campana" aria-expanded="false" aria-controls="panel-notificaciones" data-alternar-notificaciones>
+                        <i class="ph ph-bell" aria-hidden="true"></i>
+                        <span class="visualmente-oculto">Notificaciones</span>
+                                            </button>
+                    <div id="panel-notificaciones" class="panel-notificaciones" hidden>
+                        <div class="panel-cabecera">
+                            <h2>Notificaciones</h2>
+                                                    </div>
+                                                <p class="panel-vacio">No tienes notificaciones.</p>
+                                                <a class="panel-pie" href="notificaciones.html">Ver todas</a>
+                    </div>
+                </div>
+
+                <div class="usuario">
+                    <span class="avatar" aria-hidden="true">R</span>
+                    <div class="usuario-datos">
+                        <span class="usuario-nombre">Rosa Herrera</span>
+                        <a href="perfil.html">Mi perfil</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main id="contenido" class="contenido" tabindex="-1">
+            <div class="rejilla rejilla-2">
+    <section class="tarjeta" aria-labelledby="titulo-materias">
+        <h2 id="titulo-materias">Asignaturas</h2>
+        <p class="texto-suave texto-pequeno">Materias que pueden recibir tutorías.</p>
+        <ul class="lista-simple">    <li class="catalogo">
+        <span>
+            Cálculo I                                </span>
+        <form method="post">            <input type="hidden" name="catalogo" value="materia">
+            <input type="hidden" name="accion" value="alternar">
+            <input type="hidden" name="id" value="1">
+                        <button type="submit" class="enlace enlace-peligro" data-confirmar="¿Quitar «Cálculo I» del catálogo?">Quitar<span class="visualmente-oculto"> Cálculo I</span></button>
+                    </form>
+    </li>
+        <li class="catalogo">
+        <span>
+            Estadística                                </span>
+        <form method="post">            <input type="hidden" name="catalogo" value="materia">
+            <input type="hidden" name="accion" value="alternar">
+            <input type="hidden" name="id" value="5">
+                        <button type="submit" class="enlace enlace-peligro" data-confirmar="¿Quitar «Estadística» del catálogo?">Quitar<span class="visualmente-oculto"> Estadística</span></button>
+                    </form>
+    </li>
+        <li class="catalogo">
+        <span>
+            Física II                                </span>
+        <form method="post">            <input type="hidden" name="catalogo" value="materia">
+            <input type="hidden" name="accion" value="alternar">
+            <input type="hidden" name="id" value="2">
+                        <button type="submit" class="enlace enlace-peligro" data-confirmar="¿Quitar «Física II» del catálogo?">Quitar<span class="visualmente-oculto"> Física II</span></button>
+                    </form>
+    </li>
+        <li class="catalogo">
+        <span>
+            Programación                                </span>
+        <form method="post">            <input type="hidden" name="catalogo" value="materia">
+            <input type="hidden" name="accion" value="alternar">
+            <input type="hidden" name="id" value="3">
+                        <button type="submit" class="enlace enlace-peligro" data-confirmar="¿Quitar «Programación» del catálogo?">Quitar<span class="visualmente-oculto"> Programación</span></button>
+                    </form>
+    </li>
+        <li class="catalogo">
+        <span>
+            Química General                                </span>
+        <form method="post">            <input type="hidden" name="catalogo" value="materia">
+            <input type="hidden" name="accion" value="alternar">
+            <input type="hidden" name="id" value="4">
+                        <button type="submit" class="enlace enlace-peligro" data-confirmar="¿Quitar «Química General» del catálogo?">Quitar<span class="visualmente-oculto"> Química General</span></button>
+                    </form>
+    </li>
+    </ul>
+        <form class="formulario espacio-arriba-chico" method="post" data-validar>            <input type="hidden" name="catalogo" value="materia">
+            <input type="hidden" name="accion" value="agregar">
+            <div class="campo"><label for="nueva-materia">Nueva asignatura</label><input type="text" id="nueva-materia" name="nombre" required maxlength="100"></div>
+            <div class="campo"><label for="desc-materia">Descripción (opcional)</label><input type="text" id="desc-materia" name="descripcion" maxlength="255"></div>
+            <div><button type="submit" class="boton"><i class="ph ph-plus" aria-hidden="true"></i>Agregar asignatura</button></div>
+        </form>
+    </section>
+
+    <section class="tarjeta" aria-labelledby="titulo-recintos">
+        <h2 id="titulo-recintos">Recintos y aulas</h2>
+        <p class="texto-suave texto-pequeno">Espacios para las sesiones presenciales y salas virtuales.</p>
+        <ul class="lista-simple">    <li class="catalogo">
+        <span>
+            Edificio 1 · Biblioteca            <span class="texto-suave texto-pequeno">· Presencial</span>                    </span>
+        <form method="post">            <input type="hidden" name="catalogo" value="recinto">
+            <input type="hidden" name="accion" value="alternar">
+            <input type="hidden" name="id" value="2">
+                        <button type="submit" class="enlace enlace-peligro" data-confirmar="¿Quitar «Edificio 1 · Biblioteca» del catálogo?">Quitar<span class="visualmente-oculto"> Edificio 1 · Biblioteca</span></button>
+                    </form>
+    </li>
+        <li class="catalogo">
+        <span>
+            Edificio 3 · Aula 3-201            <span class="texto-suave texto-pequeno">· Presencial</span>                    </span>
+        <form method="post">            <input type="hidden" name="catalogo" value="recinto">
+            <input type="hidden" name="accion" value="alternar">
+            <input type="hidden" name="id" value="1">
+                        <button type="submit" class="enlace enlace-peligro" data-confirmar="¿Quitar «Edificio 3 · Aula 3-201» del catálogo?">Quitar<span class="visualmente-oculto"> Edificio 3 · Aula 3-201</span></button>
+                    </form>
+    </li>
+        <li class="catalogo">
+        <span>
+            Virtual (Microsoft Teams)            <span class="texto-suave texto-pequeno">· Virtual</span>                    </span>
+        <form method="post">            <input type="hidden" name="catalogo" value="recinto">
+            <input type="hidden" name="accion" value="alternar">
+            <input type="hidden" name="id" value="3">
+                        <button type="submit" class="enlace enlace-peligro" data-confirmar="¿Quitar «Virtual (Microsoft Teams)» del catálogo?">Quitar<span class="visualmente-oculto"> Virtual (Microsoft Teams)</span></button>
+                    </form>
+    </li>
+    </ul>
+        <form class="formulario espacio-arriba-chico" method="post" data-validar>            <input type="hidden" name="catalogo" value="recinto">
+            <input type="hidden" name="accion" value="agregar">
+            <div class="campo"><label for="nuevo-recinto">Nuevo recinto</label><input type="text" id="nuevo-recinto" name="nombre" required maxlength="100" placeholder="Edificio 3 · Aula 3-105"></div>
+            <div class="campo"><label for="tipo-recinto">Tipo</label><select id="tipo-recinto" name="tipo"><option value="Presencial">Presencial</option><option value="Virtual">Virtual</option></select></div>
+            <div><button type="submit" class="boton"><i class="ph ph-plus" aria-hidden="true"></i>Agregar recinto</button></div>
+        </form>
+    </section>
+</div>
+        </main>
+        <footer class="pie-app">
+            <p>Programa de Tutorías Académicas · FISC · Universidad Tecnológica de Panamá</p>
+        </footer>
+    </div>
+</div>
+</body>
+</html>

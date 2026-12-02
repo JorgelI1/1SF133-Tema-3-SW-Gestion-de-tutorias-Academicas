@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es" data-modo="estatico">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Fase 3: versión estática del frontend (sin base de datos) -->
+    <title>Recuperar contraseña · UTP Tutorías</title>
+    <meta name="description" content="Sistema de Gestión de Tutorías Académicas de la Facultad de Ingeniería de Sistemas Computacionales, UTP.">
+    <meta name="theme-color" content="#4f46e5">
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+    <link rel="stylesheet" href="assets/css/estilos.css">
+    <script src="assets/js/app.js" defer></script>
+</head>
+<body class="acceso">
+<a class="saltar" href="#contenido">Saltar al formulario</a>
+<main id="contenido" class="acceso-contenedor" tabindex="-1">
+    <div class="acceso-tarjeta">
+        <a class="marca marca-centrada" href="index.html">
+            <span class="logo" aria-hidden="true">UTP</span>
+            <span>UTP Tutorías</span>
+        </a>
+                <h1>Recuperar contraseña</h1>
+        <p class="subtitulo texto-suave">Te enviaremos un enlace a tu correo institucional</p>
+
+        
+        <form class="formulario" method="post" data-validar>            <div class="campo">
+                <label for="correo">Correo UTP</label>
+                <input type="email" id="correo" name="correo" required autocomplete="email" placeholder="nombre.apellido@utp.ac.pa" value="">
+            </div>
+            <button type="submit" class="boton boton-bloque">Enviar enlace</button>
+        </form>
+        <p class="acceso-enlaces"><a href="login.html">Volver al inicio de sesión</a></p>
+        <p class="acceso-volver"><a href="index.html"><i class="ph ph-arrow-left" aria-hidden="true"></i> Volver al sitio público</a></p>
+    </div>
+</main>
+</body>
+</html>

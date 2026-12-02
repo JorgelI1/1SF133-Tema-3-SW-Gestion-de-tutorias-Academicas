@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es" data-modo="estatico">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Fase 3: versión estática del frontend (sin base de datos) -->
+    <title>Noticias y eventos · UTP Tutorías</title>
+    <meta name="description" content="Sistema de Gestión de Tutorías Académicas de la Facultad de Ingeniería de Sistemas Computacionales, UTP.">
+    <meta name="theme-color" content="#4f46e5">
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+    <link rel="stylesheet" href="assets/css/estilos.css">
+    <script src="assets/js/app.js" defer></script>
+</head>
+<body class="publico">
+<a class="saltar" href="#contenido">Saltar al contenido principal</a>
+
+<header class="cabecera-publica">
+    <div class="contenedor cabecera-fila">
+        <a class="marca" href="index.html">
+            <span class="logo" aria-hidden="true">UTP</span>
+            <span>UTP Tutorías</span>
+        </a>
+        <button type="button" class="boton-icono solo-movil" aria-expanded="false" aria-controls="nav-publica" data-alternar-nav>
+            <i class="ph ph-list" aria-hidden="true"></i>
+            <span class="visualmente-oculto">Abrir menú del sitio</span>
+        </button>
+        <nav id="nav-publica" class="nav-publica" aria-label="Sitio público">
+            <ul>
+                                <li><a href="index.html">Inicio</a></li>
+                                <li><a href="como-funciona.html">¿Cómo funciona?</a></li>
+                                <li><a href="noticias.html" aria-current="page">Noticias y eventos</a></li>
+                                <li><a href="acerca.html">Acerca de</a></li>
+                                <li><a href="preguntas.html">Preguntas frecuentes</a></li>
+                                <li><a href="contacto.html">Contacto</a></li>
+                            </ul>
+            <div class="nav-acciones">
+                                <a class="boton boton-claro" href="login.html">Iniciar sesión</a>
+                <a class="boton" href="registro.html">Crear cuenta</a>
+                            </div>
+        </nav>
+    </div>
+</header>
+
+<main id="contenido" tabindex="-1">
+<div class="contenedor"></div>
+<section class="seccion">
+    <div class="contenedor seccion-angosta">
+        <h1>Noticias y eventos</h1>
+        <p class="subtitulo">Avisos de la coordinación y actividades abiertas a la comunidad.</p>
+
+        <h2>Comunicados</h2>
+                <div class="rejilla espacio-abajo">
+                        <article class="tarjeta">
+                <p class="meta"><time datetime="2026-11-28 22:24:43">sábado 28 de noviembre de 2026</time></p>
+                <h3>Semana de repaso para parciales</h3>
+                <p class="texto-suave">Del lunes al viernes habrá tutorías extra de Cálculo I y Física II. Revisen la búsqueda para ver los horarios nuevos.</p>
+            </article>
+                    </div>
+        
+        <h2>Próximos eventos</h2>
+                <div class="rejilla rejilla-2">
+                        <article class="tarjeta">
+                <p class="meta"><strong>mar 8 dic 2026 · 5:00 p. m.</strong></p>
+                <h3>Taller: técnicas de estudio</h3>
+                <p class="texto-suave texto-pequeno">Edificio 1 · Auditorio</p>
+                <p>Taller abierto para mejorar la organización del estudio antes de los parciales.</p>
+                <a href="login.html">Inicia sesión para inscribirte<span class="visualmente-oculto"> en Taller: técnicas de estudio</span> →</a>
+            </article>
+                        <article class="tarjeta">
+                <p class="meta"><strong>vie 11 dic 2026 · 12:00 p. m.</strong></p>
+                <h3>Charla: cómo preparar un parcial de Física</h3>
+                <p class="texto-suave texto-pequeno">Virtual (Microsoft Teams)</p>
+                <p>Consejos prácticos de los tutores del programa.</p>
+                <a href="login.html">Inicia sesión para inscribirte<span class="visualmente-oculto"> en Charla: cómo preparar un parcial de Física</span> →</a>
+            </article>
+                    </div>
+            </div>
+</section>
+</main>
+
+<footer class="pie-publico">
+    <div class="contenedor pie-fila">
+        <p>Universidad Tecnológica de Panamá · Facultad de Ingeniería de Sistemas Computacionales</p>
+        <p>Programa de Tutorías Académicas · <a href="contacto.html">tutorias.fisc@utp.ac.pa</a></p>
+    </div>
+</footer>
+</body>
+</html>

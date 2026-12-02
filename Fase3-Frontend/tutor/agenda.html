@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es" data-modo="estatico">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Fase 3: versión estática del frontend (sin base de datos) -->
+    <title>Mi agenda · UTP Tutorías</title>
+    <meta name="description" content="Sistema de Gestión de Tutorías Académicas de la Facultad de Ingeniería de Sistemas Computacionales, UTP.">
+    <meta name="theme-color" content="#4f46e5">
+    <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+    <link rel="stylesheet" href="../assets/css/estilos.css">
+    <script src="../assets/js/app.js" defer></script>
+</head>
+<body class="app">
+<a class="saltar" href="#contenido">Saltar al contenido principal</a>
+
+<div class="app-marco">
+    <aside id="menu-lateral" class="menu-lateral" aria-label="Menú principal">
+        <div class="menu-marca">
+            <span class="logo" aria-hidden="true">UTP</span>
+            <span>UTP Tutorías</span>
+            <button type="button" class="boton-icono solo-movil menu-cerrar" data-cerrar-menu>
+                <i class="ph ph-x" aria-hidden="true"></i>
+                <span class="visualmente-oculto">Cerrar menú</span>
+            </button>
+        </div>
+        <p class="menu-rol">Tutor</p>
+        <nav aria-label="Secciones de tutor">
+            <ul>
+                                <li>
+                    <a href="inicio.html">
+                        <i class="ph ph-house" aria-hidden="true"></i>Inicio                    </a>
+                </li>
+                                <li>
+                    <a href="solicitudes.html">
+                        <i class="ph ph-bell-ringing" aria-hidden="true"></i>Solicitudes                    </a>
+                </li>
+                                <li>
+                    <a href="agenda.html" aria-current="page">
+                        <i class="ph ph-calendar-check" aria-hidden="true"></i>Mi agenda                    </a>
+                </li>
+                                <li>
+                    <a href="disponibilidad.html">
+                        <i class="ph ph-clock" aria-hidden="true"></i>Disponibilidad                    </a>
+                </li>
+                                <li>
+                    <a href="historial.html">
+                        <i class="ph ph-clock-counter-clockwise" aria-hidden="true"></i>Historial                    </a>
+                </li>
+                                <li>
+                    <a href="perfil.html">
+                        <i class="ph ph-user-circle" aria-hidden="true"></i>Mi perfil                    </a>
+                </li>
+                            </ul>
+        </nav>
+        <form class="menu-salir" method="post" action="../login.html" data-salir>            <button type="submit"><i class="ph ph-sign-out" aria-hidden="true"></i>Cerrar sesión</button>
+        </form>
+    </aside>
+    <div class="menu-fondo" data-cerrar-menu hidden></div>
+
+    <div class="app-principal">
+        <header class="barra-superior">
+            <button type="button" class="boton-icono solo-movil" aria-expanded="false" aria-controls="menu-lateral" data-abrir-menu>
+                <i class="ph ph-list" aria-hidden="true"></i>
+                <span class="visualmente-oculto">Abrir menú</span>
+            </button>
+            <div class="barra-titulo">
+                <nav class="migas" aria-label="Ruta de navegación">
+                    <ol>
+                                                <li>Tutor</li>
+                                                <li><a href="inicio.html">Inicio</a></li>
+                                                <li><span aria-current="page">Mi agenda</span></li>
+                                            </ol>
+                </nav>
+                <h1>Mi agenda</h1>
+            </div>
+
+            <div class="barra-usuario">
+                <div class="notificaciones">
+                    <button type="button" class="boton-icono campana" aria-expanded="false" aria-controls="panel-notificaciones" data-alternar-notificaciones>
+                        <i class="ph ph-bell" aria-hidden="true"></i>
+                        <span class="visualmente-oculto">Notificaciones, 1 sin leer</span>
+                        <span class="contador" aria-hidden="true">1</span>                    </button>
+                    <div id="panel-notificaciones" class="panel-notificaciones" hidden>
+                        <div class="panel-cabecera">
+                            <h2>Notificaciones</h2>
+                                                        <form method="post" action="notificaciones.html">                                <input type="hidden" name="accion" value="todas">
+                                <button type="submit" class="enlace">Marcar todas como leídas</button>
+                            </form>
+                                                    </div>
+                                                <ul class="lista-notificaciones">
+                                                        <li class="no-leida">
+                                <span class="visualmente-oculto">Sin leer: </span>                                Nueva solicitud de Ana Morales para Programación.                                <time datetime="2026-11-30 22:24:43">lun 30 nov 2026, 10:24 p. m.</time>
+                            </li>
+                                                    </ul>
+                                                <a class="panel-pie" href="notificaciones.html">Ver todas</a>
+                    </div>
+                </div>
+
+                <div class="usuario">
+                    <span class="avatar" aria-hidden="true">J</span>
+                    <div class="usuario-datos">
+                        <span class="usuario-nombre">Juan Castillo</span>
+                        <a href="perfil.html">Mi perfil</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main id="contenido" class="contenido" tabindex="-1">
+            <div class="cabecera-seccion"><h2>Tutorías confirmadas</h2></div>
+
+<div class="tabla-contenedor" role="region" aria-labelledby="cap-agenda" tabindex="0">
+    <table class="tabla-ancha">
+        <caption id="cap-agenda" class="visualmente-oculto">Agenda de tutorías confirmadas</caption>
+        <thead>
+            <tr>
+                <th scope="col">Fecha y hora</th>
+                <th scope="col">Estudiante</th>
+                <th scope="col">Materia</th>
+                <th scope="col">Lugar</th>
+                <th scope="col" class="derecha">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+                        <tr>
+                <th scope="row" class="celda-principal">lun 30 nov 2026<span class="celda-secundaria">5:00 p. m. – 6:00 p. m.</span></th>
+                <td>Luis González</td>
+                <td>Estadística</td>
+                <td>Virtual (Microsoft Teams)</td>
+                <td class="derecha">
+                    <div class="acciones acciones-fin">
+                                                <button type="button" class="enlace" data-dialogo="dlg-resultado" data-datos='{&quot;id&quot;:209,&quot;resumen&quot;:&quot;Estad\u00edstica con Luis Gonz\u00e1lez \u00b7 lun 30 nov 2026 \u00b7 5:00 p. m. \u2013 6:00 p. m.&quot;}'>Registrar resultado<span class="visualmente-oculto"> de Estadística con Luis González</span></button>
+                                            </div>
+                </td>
+            </tr>
+                        <tr>
+                <th scope="row" class="celda-principal">mié 2 dic 2026<span class="celda-secundaria">8:00 a. m. – 9:00 a. m.</span></th>
+                <td>Ana Morales</td>
+                <td>Estadística</td>
+                <td>Virtual (Microsoft Teams)</td>
+                <td class="derecha">
+                    <div class="acciones acciones-fin">
+                                                <span class="texto-suave texto-pequeno">Resultado después de la sesión</span>
+                                                <button type="button" class="enlace enlace-peligro" data-dialogo="dlg-impedimento" data-datos='{&quot;id&quot;:203,&quot;resumen&quot;:&quot;Estad\u00edstica con Ana Morales \u00b7 mi\u00e9 2 dic 2026 \u00b7 8:00 a. m. \u2013 9:00 a. m.&quot;}'>Reportar impedimento<span class="visualmente-oculto"> para Estadística</span></button>
+                                                                    </div>
+                </td>
+            </tr>
+                        <tr>
+                <th scope="row" class="celda-principal">jue 3 dic 2026<span class="celda-secundaria">10:00 a. m. – 11:00 a. m.</span></th>
+                <td>Ana Morales</td>
+                <td>Cálculo I</td>
+                <td>Edificio 3 · Aula 3-201</td>
+                <td class="derecha">
+                    <div class="acciones acciones-fin">
+                                                <span class="texto-suave texto-pequeno">Resultado después de la sesión</span>
+                                                <button type="button" class="enlace enlace-peligro" data-dialogo="dlg-impedimento" data-datos='{&quot;id&quot;:202,&quot;resumen&quot;:&quot;C\u00e1lculo I con Ana Morales \u00b7 jue 3 dic 2026 \u00b7 10:00 a. m. \u2013 11:00 a. m.&quot;}'>Reportar impedimento<span class="visualmente-oculto"> para Cálculo I</span></button>
+                                                                    </div>
+                </td>
+            </tr>
+                                </tbody>
+    </table>
+</div>
+
+<dialog id="dlg-resultado" aria-labelledby="dlg-resultado-titulo">
+    <form method="post" data-validar>
+        <div class="dialogo-cabecera">
+            <h2 id="dlg-resultado-titulo">Registrar resultado de la sesión</h2>
+            <button type="button" class="boton-icono" data-cerrar-dialogo><i class="ph ph-x" aria-hidden="true"></i><span class="visualmente-oculto">Cerrar</span></button>
+        </div>
+        <div class="dialogo-cuerpo formulario">            <input type="hidden" name="id">
+            <input type="hidden" name="accion" value="resultado">
+            <p data-llenar="resumen"></p>
+            <fieldset class="campo">
+                <legend>Asistencia</legend>
+                <div class="opciones-linea">
+                    <label class="opcion"><input type="radio" name="asistencia" value="asistio" required checked> Asistió</label>
+                    <label class="opcion"><input type="radio" name="asistencia" value="no_asistio" required> No asistió</label>
+                </div>
+            </fieldset>
+            <div class="campo" data-muestra-si="asistencia=asistio">
+                <label for="tema">Tema trabajado <span class="obligatorio" aria-hidden="true">*</span></label>
+                <input type="text" id="tema" name="tema" maxlength="150" required placeholder="Ej.: Derivadas parciales">
+            </div>
+            <div class="campo">
+                <label for="observaciones">Observaciones (opcional)</label>
+                <textarea id="observaciones" name="observaciones" rows="2" maxlength="255"></textarea>
+            </div>
+        </div>
+        <div class="dialogo-pie">
+            <button type="button" class="boton boton-claro" data-cerrar-dialogo>Cancelar</button>
+            <button type="submit" class="boton">Guardar resultado</button>
+        </div>
+    </form>
+</dialog>
+
+<dialog id="dlg-impedimento" aria-labelledby="dlg-impedimento-titulo">
+    <form method="post" data-validar>
+        <div class="dialogo-cabecera">
+            <h2 id="dlg-impedimento-titulo">Reportar impedimento</h2>
+            <button type="button" class="boton-icono" data-cerrar-dialogo><i class="ph ph-x" aria-hidden="true"></i><span class="visualmente-oculto">Cerrar</span></button>
+        </div>
+        <div class="dialogo-cuerpo formulario">            <input type="hidden" name="id">
+            <input type="hidden" name="accion" value="impedimento">
+            <p data-llenar="resumen"></p>
+            <div class="campo">
+                <label for="motivo-impedimento">¿Qué pasó? <span class="obligatorio" aria-hidden="true">*</span></label>
+                <textarea id="motivo-impedimento" name="motivo" rows="3" maxlength="255" required placeholder="Ej.: Me cambiaron la fecha del parcial de Redes."></textarea>
+            </div>
+            <p class="nota">La coordinación decidirá si reasigna la sesión a otro tutor o la cancela.</p>
+        </div>
+        <div class="dialogo-pie">
+            <button type="button" class="boton boton-claro" data-cerrar-dialogo>Cancelar</button>
+            <button type="submit" class="boton boton-peligro">Reportar</button>
+        </div>
+    </form>
+</dialog>
+        </main>
+        <footer class="pie-app">
+            <p>Programa de Tutorías Académicas · FISC · Universidad Tecnológica de Panamá</p>
+        </footer>
+    </div>
+</div>
+</body>
+</html>

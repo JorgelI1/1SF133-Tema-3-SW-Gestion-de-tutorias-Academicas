@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es" data-modo="estatico">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Fase 3: versión estática del frontend (sin base de datos) -->
+    <title>Inicio · UTP Tutorías</title>
+    <meta name="description" content="Sistema de Gestión de Tutorías Académicas de la Facultad de Ingeniería de Sistemas Computacionales, UTP.">
+    <meta name="theme-color" content="#4f46e5">
+    <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+    <link rel="stylesheet" href="../assets/css/estilos.css">
+    <script src="../assets/js/app.js" defer></script>
+</head>
+<body class="app">
+<a class="saltar" href="#contenido">Saltar al contenido principal</a>
+
+<div class="app-marco">
+    <aside id="menu-lateral" class="menu-lateral" aria-label="Menú principal">
+        <div class="menu-marca">
+            <span class="logo" aria-hidden="true">UTP</span>
+            <span>UTP Tutorías</span>
+            <button type="button" class="boton-icono solo-movil menu-cerrar" data-cerrar-menu>
+                <i class="ph ph-x" aria-hidden="true"></i>
+                <span class="visualmente-oculto">Cerrar menú</span>
+            </button>
+        </div>
+        <p class="menu-rol">Administrador</p>
+        <nav aria-label="Secciones de administrador">
+            <ul>
+                                <li>
+                    <a href="inicio.html" aria-current="page">
+                        <i class="ph ph-house" aria-hidden="true"></i>Inicio                    </a>
+                </li>
+                                <li>
+                    <a href="usuarios.html">
+                        <i class="ph ph-user-gear" aria-hidden="true"></i>Usuarios                    </a>
+                </li>
+                                <li>
+                    <a href="roles.html">
+                        <i class="ph ph-shield-check" aria-hidden="true"></i>Roles                    </a>
+                </li>
+                                <li>
+                    <a href="catalogos.html">
+                        <i class="ph ph-folder" aria-hidden="true"></i>Catálogos                    </a>
+                </li>
+                                <li>
+                    <a href="parametros.html">
+                        <i class="ph ph-sliders-horizontal" aria-hidden="true"></i>Parámetros                    </a>
+                </li>
+                                <li>
+                    <a href="bitacora.html">
+                        <i class="ph ph-scroll" aria-hidden="true"></i>Bitácoras                    </a>
+                </li>
+                                <li>
+                    <a href="perfil.html">
+                        <i class="ph ph-user-circle" aria-hidden="true"></i>Mi perfil                    </a>
+                </li>
+                            </ul>
+        </nav>
+        <form class="menu-salir" method="post" action="../login.html" data-salir>            <button type="submit"><i class="ph ph-sign-out" aria-hidden="true"></i>Cerrar sesión</button>
+        </form>
+    </aside>
+    <div class="menu-fondo" data-cerrar-menu hidden></div>
+
+    <div class="app-principal">
+        <header class="barra-superior">
+            <button type="button" class="boton-icono solo-movil" aria-expanded="false" aria-controls="menu-lateral" data-abrir-menu>
+                <i class="ph ph-list" aria-hidden="true"></i>
+                <span class="visualmente-oculto">Abrir menú</span>
+            </button>
+            <div class="barra-titulo">
+                <nav class="migas" aria-label="Ruta de navegación">
+                    <ol>
+                                                <li>Administrador</li>
+                                                <li><span aria-current="page">Inicio</span></li>
+                                            </ol>
+                </nav>
+                <h1>Inicio</h1>
+            </div>
+
+            <div class="barra-usuario">
+                <div class="notificaciones">
+                    <button type="button" class="boton-icono campana" aria-expanded="false" aria-controls="panel-notificaciones" data-alternar-notificaciones>
+                        <i class="ph ph-bell" aria-hidden="true"></i>
+                        <span class="visualmente-oculto">Notificaciones</span>
+                                            </button>
+                    <div id="panel-notificaciones" class="panel-notificaciones" hidden>
+                        <div class="panel-cabecera">
+                            <h2>Notificaciones</h2>
+                                                    </div>
+                                                <p class="panel-vacio">No tienes notificaciones.</p>
+                                                <a class="panel-pie" href="notificaciones.html">Ver todas</a>
+                    </div>
+                </div>
+
+                <div class="usuario">
+                    <span class="avatar" aria-hidden="true">R</span>
+                    <div class="usuario-datos">
+                        <span class="usuario-nombre">Rosa Herrera</span>
+                        <a href="perfil.html">Mi perfil</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main id="contenido" class="contenido" tabindex="-1">
+            <h2 class="saludo">¡Hola, Rosa!</h2>
+<p class="texto-suave">Panel de administrador · martes 1 de diciembre de 2026</p>
+
+<dl class="indicadores">
+        <div class="indicador ">
+        <dt>Usuarios registrados</dt>
+        <dd>8</dd>
+    </div>
+        <div class="indicador ambar">
+        <dt>Pendientes de rol</dt>
+        <dd>1</dd>
+    </div>
+        <div class="indicador azul">
+        <dt>Movimientos en bitácora (7 días)</dt>
+        <dd>7</dd>
+    </div>
+    </dl>
+
+<h2 class="h3">Accesos rápidos</h2>
+<nav class="accesos" aria-label="Accesos rápidos">
+        <a class="acceso-rapido" href="usuarios.html"><i class="ph ph-user-gear" aria-hidden="true"></i>Usuarios</a>
+        <a class="acceso-rapido" href="roles.html"><i class="ph ph-shield-check" aria-hidden="true"></i>Roles</a>
+        <a class="acceso-rapido" href="catalogos.html"><i class="ph ph-folder" aria-hidden="true"></i>Catálogos</a>
+        <a class="acceso-rapido" href="parametros.html"><i class="ph ph-sliders-horizontal" aria-hidden="true"></i>Parámetros</a>
+    </nav>
+
+<section class="tarjeta" aria-labelledby="titulo-comunicados">
+    <h2 id="titulo-comunicados" class="h3"><i class="ph ph-megaphone" aria-hidden="true"></i> Comunicados</h2>
+        <ul class="lista-simple">
+                <li>
+            <p class="meta">lun 30 nov 2026 · Martha Quintero</p>
+            <h3 class="h4">Registro de resultados</h3>
+            <p class="texto-suave texto-pequeno">Recuerden registrar la asistencia y el tema de cada sesión el mismo día. Esos datos alimentan el reporte del parcial.</p>
+        </li>
+                <li>
+            <p class="meta">sáb 28 nov 2026 · Martha Quintero</p>
+            <h3 class="h4">Semana de repaso para parciales</h3>
+            <p class="texto-suave texto-pequeno">Del lunes al viernes habrá tutorías extra de Cálculo I y Física II. Revisen la búsqueda para ver los horarios nuevos.</p>
+        </li>
+            </ul>
+    </section>
+        </main>
+        <footer class="pie-app">
+            <p>Programa de Tutorías Académicas · FISC · Universidad Tecnológica de Panamá</p>
+        </footer>
+    </div>
+</div>
+</body>
+</html>

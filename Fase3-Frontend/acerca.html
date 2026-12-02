@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es" data-modo="estatico">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Fase 3: versión estática del frontend (sin base de datos) -->
+    <title>Acerca del programa · UTP Tutorías</title>
+    <meta name="description" content="Sistema de Gestión de Tutorías Académicas de la Facultad de Ingeniería de Sistemas Computacionales, UTP.">
+    <meta name="theme-color" content="#4f46e5">
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+    <link rel="stylesheet" href="assets/css/estilos.css">
+    <script src="assets/js/app.js" defer></script>
+</head>
+<body class="publico">
+<a class="saltar" href="#contenido">Saltar al contenido principal</a>
+
+<header class="cabecera-publica">
+    <div class="contenedor cabecera-fila">
+        <a class="marca" href="index.html">
+            <span class="logo" aria-hidden="true">UTP</span>
+            <span>UTP Tutorías</span>
+        </a>
+        <button type="button" class="boton-icono solo-movil" aria-expanded="false" aria-controls="nav-publica" data-alternar-nav>
+            <i class="ph ph-list" aria-hidden="true"></i>
+            <span class="visualmente-oculto">Abrir menú del sitio</span>
+        </button>
+        <nav id="nav-publica" class="nav-publica" aria-label="Sitio público">
+            <ul>
+                                <li><a href="index.html">Inicio</a></li>
+                                <li><a href="como-funciona.html">¿Cómo funciona?</a></li>
+                                <li><a href="noticias.html">Noticias y eventos</a></li>
+                                <li><a href="acerca.html" aria-current="page">Acerca de</a></li>
+                                <li><a href="preguntas.html">Preguntas frecuentes</a></li>
+                                <li><a href="contacto.html">Contacto</a></li>
+                            </ul>
+            <div class="nav-acciones">
+                                <a class="boton boton-claro" href="login.html">Iniciar sesión</a>
+                <a class="boton" href="registro.html">Crear cuenta</a>
+                            </div>
+        </nav>
+    </div>
+</header>
+
+<main id="contenido" tabindex="-1">
+<div class="contenedor"></div>
+<section class="seccion">
+    <div class="contenedor seccion-angosta">
+        <h1>Acerca del programa</h1>
+        <p>El Programa de Tutorías Académicas de la Facultad de Ingeniería de Sistemas Computacionales conecta a estudiantes que necesitan apoyo con tutores: estudiantes de semestres avanzados, egresados y docentes.</p>
+        <p>Antes, buena parte de la organización se hacía por chats y listas compartidas. Esta plataforma reúne en un solo lugar la búsqueda y solicitud de sesiones, la disponibilidad de los tutores y la supervisión y los reportes del programa.</p>
+
+        <h2 class="espacio-arriba">Quién participa</h2>
+        <div class="rejilla rejilla-2">
+            <div class="tarjeta"><h3>Estudiantes</h3><p class="texto-suave">Buscan tutorías, reservan su cupo, cancelan con tiempo y valoran cada sesión.</p></div>
+            <div class="tarjeta"><h3>Tutores</h3><p class="texto-suave">Publican su disponibilidad, aceptan o rechazan solicitudes y registran la asistencia.</p></div>
+            <div class="tarjeta"><h3>Coordinación</h3><p class="texto-suave">Aprueba tutores, interviene en reservas con problemas y saca los reportes del periodo.</p></div>
+            <div class="tarjeta"><h3>Administración</h3><p class="texto-suave">Mantiene las cuentas, los roles, los catálogos y los parámetros del servicio.</p></div>
+        </div>
+    </div>
+</section>
+</main>
+
+<footer class="pie-publico">
+    <div class="contenedor pie-fila">
+        <p>Universidad Tecnológica de Panamá · Facultad de Ingeniería de Sistemas Computacionales</p>
+        <p>Programa de Tutorías Académicas · <a href="contacto.html">tutorias.fisc@utp.ac.pa</a></p>
+    </div>
+</footer>
+</body>
+</html>

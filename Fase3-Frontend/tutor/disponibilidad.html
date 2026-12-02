@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es" data-modo="estatico">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Fase 3: versión estática del frontend (sin base de datos) -->
+    <title>Disponibilidad · UTP Tutorías</title>
+    <meta name="description" content="Sistema de Gestión de Tutorías Académicas de la Facultad de Ingeniería de Sistemas Computacionales, UTP.">
+    <meta name="theme-color" content="#4f46e5">
+    <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+    <link rel="stylesheet" href="../assets/css/estilos.css">
+    <script src="../assets/js/app.js" defer></script>
+</head>
+<body class="app">
+<a class="saltar" href="#contenido">Saltar al contenido principal</a>
+
+<div class="app-marco">
+    <aside id="menu-lateral" class="menu-lateral" aria-label="Menú principal">
+        <div class="menu-marca">
+            <span class="logo" aria-hidden="true">UTP</span>
+            <span>UTP Tutorías</span>
+            <button type="button" class="boton-icono solo-movil menu-cerrar" data-cerrar-menu>
+                <i class="ph ph-x" aria-hidden="true"></i>
+                <span class="visualmente-oculto">Cerrar menú</span>
+            </button>
+        </div>
+        <p class="menu-rol">Tutor</p>
+        <nav aria-label="Secciones de tutor">
+            <ul>
+                                <li>
+                    <a href="inicio.html">
+                        <i class="ph ph-house" aria-hidden="true"></i>Inicio                    </a>
+                </li>
+                                <li>
+                    <a href="solicitudes.html">
+                        <i class="ph ph-bell-ringing" aria-hidden="true"></i>Solicitudes                    </a>
+                </li>
+                                <li>
+                    <a href="agenda.html">
+                        <i class="ph ph-calendar-check" aria-hidden="true"></i>Mi agenda                    </a>
+                </li>
+                                <li>
+                    <a href="disponibilidad.html" aria-current="page">
+                        <i class="ph ph-clock" aria-hidden="true"></i>Disponibilidad                    </a>
+                </li>
+                                <li>
+                    <a href="historial.html">
+                        <i class="ph ph-clock-counter-clockwise" aria-hidden="true"></i>Historial                    </a>
+                </li>
+                                <li>
+                    <a href="perfil.html">
+                        <i class="ph ph-user-circle" aria-hidden="true"></i>Mi perfil                    </a>
+                </li>
+                            </ul>
+        </nav>
+        <form class="menu-salir" method="post" action="../login.html" data-salir>            <button type="submit"><i class="ph ph-sign-out" aria-hidden="true"></i>Cerrar sesión</button>
+        </form>
+    </aside>
+    <div class="menu-fondo" data-cerrar-menu hidden></div>
+
+    <div class="app-principal">
+        <header class="barra-superior">
+            <button type="button" class="boton-icono solo-movil" aria-expanded="false" aria-controls="menu-lateral" data-abrir-menu>
+                <i class="ph ph-list" aria-hidden="true"></i>
+                <span class="visualmente-oculto">Abrir menú</span>
+            </button>
+            <div class="barra-titulo">
+                <nav class="migas" aria-label="Ruta de navegación">
+                    <ol>
+                                                <li>Tutor</li>
+                                                <li><a href="inicio.html">Inicio</a></li>
+                                                <li><span aria-current="page">Disponibilidad</span></li>
+                                            </ol>
+                </nav>
+                <h1>Disponibilidad</h1>
+            </div>
+
+            <div class="barra-usuario">
+                <div class="notificaciones">
+                    <button type="button" class="boton-icono campana" aria-expanded="false" aria-controls="panel-notificaciones" data-alternar-notificaciones>
+                        <i class="ph ph-bell" aria-hidden="true"></i>
+                        <span class="visualmente-oculto">Notificaciones, 1 sin leer</span>
+                        <span class="contador" aria-hidden="true">1</span>                    </button>
+                    <div id="panel-notificaciones" class="panel-notificaciones" hidden>
+                        <div class="panel-cabecera">
+                            <h2>Notificaciones</h2>
+                                                        <form method="post" action="notificaciones.html">                                <input type="hidden" name="accion" value="todas">
+                                <button type="submit" class="enlace">Marcar todas como leídas</button>
+                            </form>
+                                                    </div>
+                                                <ul class="lista-notificaciones">
+                                                        <li class="no-leida">
+                                <span class="visualmente-oculto">Sin leer: </span>                                Nueva solicitud de Ana Morales para Programación.                                <time datetime="2026-11-30 22:24:43">lun 30 nov 2026, 10:24 p. m.</time>
+                            </li>
+                                                    </ul>
+                                                <a class="panel-pie" href="notificaciones.html">Ver todas</a>
+                    </div>
+                </div>
+
+                <div class="usuario">
+                    <span class="avatar" aria-hidden="true">J</span>
+                    <div class="usuario-datos">
+                        <span class="usuario-nombre">Juan Castillo</span>
+                        <a href="perfil.html">Mi perfil</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main id="contenido" class="contenido" tabindex="-1">
+            <div class="rejilla disposicion-lateral">
+    <section aria-labelledby="titulo-bloques">
+        <div class="cabecera-seccion"><h2 id="titulo-bloques">Mis bloques publicados</h2></div>
+                <ul class="rejilla rejilla-2 lista-sin-estilo">
+                        <li class="tarjeta">
+                <div class="fila-entre">
+                    <h3 class="sin-margen">Estadística</h3>
+                    <form method="post">                        <input type="hidden" name="accion" value="eliminar">
+                        <input type="hidden" name="id" value="106">
+                        <button type="submit" class="boton-icono" data-confirmar="¿Eliminar el bloque de Estadística del mié 2 dic 2026?">
+                            <i class="ph ph-trash" aria-hidden="true"></i><span class="visualmente-oculto">Eliminar bloque de Estadística, mié 2 dic 2026 · 8:00 a. m. – 9:00 a. m.</span>
+                        </button>
+                    </form>
+                </div>
+                <p class="texto-suave texto-pequeno sin-margen">mié 2 dic 2026 · 8:00 a. m. – 9:00 a. m.</p>
+                <p class="texto-suave texto-pequeno sin-margen">Virtual (Microsoft Teams)</p>
+                <p class="texto-pequeno sin-margen">1 de 3 cupos ocupados</p>
+            </li>
+                        <li class="tarjeta">
+                <div class="fila-entre">
+                    <h3 class="sin-margen">Cálculo I</h3>
+                    <form method="post">                        <input type="hidden" name="accion" value="eliminar">
+                        <input type="hidden" name="id" value="101">
+                        <button type="submit" class="boton-icono" data-confirmar="¿Eliminar el bloque de Cálculo I del jue 3 dic 2026?">
+                            <i class="ph ph-trash" aria-hidden="true"></i><span class="visualmente-oculto">Eliminar bloque de Cálculo I, jue 3 dic 2026 · 10:00 a. m. – 11:00 a. m.</span>
+                        </button>
+                    </form>
+                </div>
+                <p class="texto-suave texto-pequeno sin-margen">jue 3 dic 2026 · 10:00 a. m. – 11:00 a. m.</p>
+                <p class="texto-suave texto-pequeno sin-margen">Presencial · Edificio 3 · Aula 3-201</p>
+                <p class="texto-pequeno sin-margen">1 de 3 cupos ocupados</p>
+            </li>
+                        <li class="tarjeta">
+                <div class="fila-entre">
+                    <h3 class="sin-margen">Programación</h3>
+                    <form method="post">                        <input type="hidden" name="accion" value="eliminar">
+                        <input type="hidden" name="id" value="103">
+                        <button type="submit" class="boton-icono" data-confirmar="¿Eliminar el bloque de Programación del sáb 5 dic 2026?">
+                            <i class="ph ph-trash" aria-hidden="true"></i><span class="visualmente-oculto">Eliminar bloque de Programación, sáb 5 dic 2026 · 9:00 a. m. – 10:00 a. m.</span>
+                        </button>
+                    </form>
+                </div>
+                <p class="texto-suave texto-pequeno sin-margen">sáb 5 dic 2026 · 9:00 a. m. – 10:00 a. m.</p>
+                <p class="texto-suave texto-pequeno sin-margen">Virtual (Microsoft Teams)</p>
+                <p class="texto-pequeno sin-margen">1 de 2 cupos ocupados</p>
+            </li>
+                        <li class="tarjeta">
+                <div class="fila-entre">
+                    <h3 class="sin-margen">Cálculo I</h3>
+                    <form method="post">                        <input type="hidden" name="accion" value="eliminar">
+                        <input type="hidden" name="id" value="108">
+                        <button type="submit" class="boton-icono" data-confirmar="¿Eliminar el bloque de Cálculo I del mié 9 dic 2026?">
+                            <i class="ph ph-trash" aria-hidden="true"></i><span class="visualmente-oculto">Eliminar bloque de Cálculo I, mié 9 dic 2026 · 3:00 p. m. – 4:00 p. m.</span>
+                        </button>
+                    </form>
+                </div>
+                <p class="texto-suave texto-pequeno sin-margen">mié 9 dic 2026 · 3:00 p. m. – 4:00 p. m.</p>
+                <p class="texto-suave texto-pequeno sin-margen">Presencial · Edificio 1 · Biblioteca</p>
+                <p class="texto-pequeno sin-margen">0 de 4 cupos ocupados</p>
+            </li>
+                    </ul>
+            </section>
+
+    <section class="tarjeta" aria-labelledby="titulo-nuevo">
+        <h2 id="titulo-nuevo">Añadir bloque</h2>
+                <form class="formulario" method="post" data-validar>            <div class="campo">
+                <label for="materia">Asignatura</label>
+                <select id="materia" name="materia" required><option value="">Elige…</option><option value="1">Cálculo I</option><option value="5">Estadística</option><option value="3">Programación</option></select>
+                            </div>
+            <div class="rejilla rejilla-2">
+                <div class="campo">
+                    <label for="fecha">Fecha</label>
+                    <input type="date" id="fecha" name="fecha" required min="2026-12-01" value="">
+                                    </div>
+                <div class="campo">
+                    <label for="hora">Hora de inicio</label>
+                    <input type="time" id="hora" name="hora" required step="900" value="" aria-describedby="ayuda-hora">
+                    <p class="ayuda" id="ayuda-hora">Cada sesión dura 60 minutos.</p>
+                                    </div>
+            </div>
+            <div class="rejilla rejilla-2">
+                <div class="campo">
+                    <label for="modalidad">Modalidad</label>
+                    <select id="modalidad" name="modalidad" required><option value="Presencial" selected>Presencial</option><option value="Virtual">Virtual</option></select>
+                </div>
+                <div class="campo">
+                    <label for="cupo">Cupos</label>
+                    <input type="number" id="cupo" name="cupo" required min="1" max="20" value="3">
+                                    </div>
+            </div>
+            <div class="campo">
+                <label for="recinto">Lugar</label>
+                <select id="recinto" name="recinto" required>
+                    <option value="">Elige…</option>
+                                        <optgroup label="Presencial">
+                                                <option value="2">Edificio 1 · Biblioteca</option>
+                                                <option value="1">Edificio 3 · Aula 3-201</option>
+                                            </optgroup>
+                                        <optgroup label="Virtual">
+                                                <option value="3">Virtual (Microsoft Teams)</option>
+                                            </optgroup>
+                                    </select>
+                            </div>
+            <button type="submit" class="boton"><i class="ph ph-plus" aria-hidden="true"></i>Publicar bloque</button>
+        </form>
+            </section>
+</div>
+        </main>
+        <footer class="pie-app">
+            <p>Programa de Tutorías Académicas · FISC · Universidad Tecnológica de Panamá</p>
+        </footer>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es" data-modo="estatico">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Fase 3: versión estática del frontend (sin base de datos) -->
+    <title>Solicitudes · UTP Tutorías</title>
+    <meta name="description" content="Sistema de Gestión de Tutorías Académicas de la Facultad de Ingeniería de Sistemas Computacionales, UTP.">
+    <meta name="theme-color" content="#4f46e5">
+    <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+    <link rel="stylesheet" href="../assets/css/estilos.css">
+    <script src="../assets/js/app.js" defer></script>
+</head>
+<body class="app">
+<a class="saltar" href="#contenido">Saltar al contenido principal</a>
+
+<div class="app-marco">
+    <aside id="menu-lateral" class="menu-lateral" aria-label="Menú principal">
+        <div class="menu-marca">
+            <span class="logo" aria-hidden="true">UTP</span>
+            <span>UTP Tutorías</span>
+            <button type="button" class="boton-icono solo-movil menu-cerrar" data-cerrar-menu>
+                <i class="ph ph-x" aria-hidden="true"></i>
+                <span class="visualmente-oculto">Cerrar menú</span>
+            </button>
+        </div>
+        <p class="menu-rol">Tutor</p>
+        <nav aria-label="Secciones de tutor">
+            <ul>
+                                <li>
+                    <a href="inicio.html">
+                        <i class="ph ph-house" aria-hidden="true"></i>Inicio                    </a>
+                </li>
+                                <li>
+                    <a href="solicitudes.html" aria-current="page">
+                        <i class="ph ph-bell-ringing" aria-hidden="true"></i>Solicitudes                    </a>
+                </li>
+                                <li>
+                    <a href="agenda.html">
+                        <i class="ph ph-calendar-check" aria-hidden="true"></i>Mi agenda                    </a>
+                </li>
+                                <li>
+                    <a href="disponibilidad.html">
+                        <i class="ph ph-clock" aria-hidden="true"></i>Disponibilidad                    </a>
+                </li>
+                                <li>
+                    <a href="historial.html">
+                        <i class="ph ph-clock-counter-clockwise" aria-hidden="true"></i>Historial                    </a>
+                </li>
+                                <li>
+                    <a href="perfil.html">
+                        <i class="ph ph-user-circle" aria-hidden="true"></i>Mi perfil                    </a>
+                </li>
+                            </ul>
+        </nav>
+        <form class="menu-salir" method="post" action="../login.html" data-salir>            <button type="submit"><i class="ph ph-sign-out" aria-hidden="true"></i>Cerrar sesión</button>
+        </form>
+    </aside>
+    <div class="menu-fondo" data-cerrar-menu hidden></div>
+
+    <div class="app-principal">
+        <header class="barra-superior">
+            <button type="button" class="boton-icono solo-movil" aria-expanded="false" aria-controls="menu-lateral" data-abrir-menu>
+                <i class="ph ph-list" aria-hidden="true"></i>
+                <span class="visualmente-oculto">Abrir menú</span>
+            </button>
+            <div class="barra-titulo">
+                <nav class="migas" aria-label="Ruta de navegación">
+                    <ol>
+                                                <li>Tutor</li>
+                                                <li><a href="inicio.html">Inicio</a></li>
+                                                <li><span aria-current="page">Solicitudes</span></li>
+                                            </ol>
+                </nav>
+                <h1>Solicitudes</h1>
+            </div>
+
+            <div class="barra-usuario">
+                <div class="notificaciones">
+                    <button type="button" class="boton-icono campana" aria-expanded="false" aria-controls="panel-notificaciones" data-alternar-notificaciones>
+                        <i class="ph ph-bell" aria-hidden="true"></i>
+                        <span class="visualmente-oculto">Notificaciones, 1 sin leer</span>
+                        <span class="contador" aria-hidden="true">1</span>                    </button>
+                    <div id="panel-notificaciones" class="panel-notificaciones" hidden>
+                        <div class="panel-cabecera">
+                            <h2>Notificaciones</h2>
+                                                        <form method="post" action="notificaciones.html">                                <input type="hidden" name="accion" value="todas">
+                                <button type="submit" class="enlace">Marcar todas como leídas</button>
+                            </form>
+                                                    </div>
+                                                <ul class="lista-notificaciones">
+                                                        <li class="no-leida">
+                                <span class="visualmente-oculto">Sin leer: </span>                                Nueva solicitud de Ana Morales para Programación.                                <time datetime="2026-11-30 22:24:43">lun 30 nov 2026, 10:24 p. m.</time>
+                            </li>
+                                                    </ul>
+                                                <a class="panel-pie" href="notificaciones.html">Ver todas</a>
+                    </div>
+                </div>
+
+                <div class="usuario">
+                    <span class="avatar" aria-hidden="true">J</span>
+                    <div class="usuario-datos">
+                        <span class="usuario-nombre">Juan Castillo</span>
+                        <a href="perfil.html">Mi perfil</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main id="contenido" class="contenido" tabindex="-1">
+            <div class="cabecera-seccion"><h2>Solicitudes pendientes</h2></div>
+
+<ul class="rejilla lista-sin-estilo">
+        <li class="tarjeta fila-tarjeta">
+        <div>
+            <h3>Programación</h3>
+            <p class="texto-pequeno sin-margen">Solicitante: <strong>Ana Morales</strong> · <a href="mailto:estudiante@utp.ac.pa">estudiante@utp.ac.pa</a></p>
+            <p class="texto-suave texto-pequeno sin-margen">sáb 5 dic 2026 · 9:00 a. m. – 10:00 a. m. · Virtual · cupos ocupados 1/2</p>
+            <p class="texto-pequeno espacio-arriba-chico sin-margen-abajo"><i class="ph ph-chat-text" aria-hidden="true"></i> «Me cuesta entender los ciclos anidados.»</p>        </div>
+        <div class="acciones">
+            <button type="button" class="boton boton-peligro" data-dialogo="dlg-rechazar"
+                    data-datos='{&quot;id&quot;:201,&quot;resumen&quot;:&quot;Programaci\u00f3n \u00b7 Ana Morales&quot;}'>
+                Rechazar<span class="visualmente-oculto"> la solicitud de Ana Morales</span>
+            </button>
+            <form method="post">                <input type="hidden" name="id" value="201">
+                <input type="hidden" name="accion" value="aceptar">
+                <button type="submit" class="boton boton-exito"><i class="ph ph-check" aria-hidden="true"></i>Aceptar<span class="visualmente-oculto"> la solicitud de Ana Morales</span></button>
+            </form>
+        </div>
+    </li>
+    </ul>
+
+<dialog id="dlg-rechazar" aria-labelledby="dlg-rechazar-titulo">
+    <form method="post" data-validar>
+        <div class="dialogo-cabecera">
+            <h2 id="dlg-rechazar-titulo">Rechazar solicitud</h2>
+            <button type="button" class="boton-icono" data-cerrar-dialogo><i class="ph ph-x" aria-hidden="true"></i><span class="visualmente-oculto">Cerrar</span></button>
+        </div>
+        <div class="dialogo-cuerpo formulario">            <input type="hidden" name="id">
+            <input type="hidden" name="accion" value="rechazar">
+            <p data-llenar="resumen"></p>
+            <div class="campo">
+                <label for="motivo">Motivo del rechazo <span class="obligatorio" aria-hidden="true">*</span></label>
+                <textarea id="motivo" name="motivo" rows="3" maxlength="255" required aria-describedby="ayuda-motivo" placeholder="Ej.: Ese día tengo examen; prueba con el bloque del jueves."></textarea>
+                <p class="ayuda" id="ayuda-motivo">El estudiante recibe este texto en su notificación.</p>
+            </div>
+        </div>
+        <div class="dialogo-pie">
+            <button type="button" class="boton boton-claro" data-cerrar-dialogo>Cancelar</button>
+            <button type="submit" class="boton boton-peligro">Rechazar</button>
+        </div>
+    </form>
+</dialog>
+        </main>
+        <footer class="pie-app">
+            <p>Programa de Tutorías Académicas · FISC · Universidad Tecnológica de Panamá</p>
+        </footer>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es" data-modo="estatico">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Fase 3: versión estática del frontend (sin base de datos) -->
+    <title>Reservas · UTP Tutorías</title>
+    <meta name="description" content="Sistema de Gestión de Tutorías Académicas de la Facultad de Ingeniería de Sistemas Computacionales, UTP.">
+    <meta name="theme-color" content="#4f46e5">
+    <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+    <link rel="stylesheet" href="../assets/css/estilos.css">
+    <script src="../assets/js/app.js" defer></script>
+</head>
+<body class="app">
+<a class="saltar" href="#contenido">Saltar al contenido principal</a>
+
+<div class="app-marco">
+    <aside id="menu-lateral" class="menu-lateral" aria-label="Menú principal">
+        <div class="menu-marca">
+            <span class="logo" aria-hidden="true">UTP</span>
+            <span>UTP Tutorías</span>
+            <button type="button" class="boton-icono solo-movil menu-cerrar" data-cerrar-menu>
+                <i class="ph ph-x" aria-hidden="true"></i>
+                <span class="visualmente-oculto">Cerrar menú</span>
+            </button>
+        </div>
+        <p class="menu-rol">Coordinador</p>
+        <nav aria-label="Secciones de coordinador">
+            <ul>
+                                <li>
+                    <a href="inicio.html">
+                        <i class="ph ph-house" aria-hidden="true"></i>Inicio                    </a>
+                </li>
+                                <li>
+                    <a href="reportes.html">
+                        <i class="ph ph-chart-bar" aria-hidden="true"></i>Reportes                    </a>
+                </li>
+                                <li>
+                    <a href="tutores.html">
+                        <i class="ph ph-users-three" aria-hidden="true"></i>Gestión de tutores                    </a>
+                </li>
+                                <li>
+                    <a href="reservas.html" aria-current="page">
+                        <i class="ph ph-calendar" aria-hidden="true"></i>Reservas                    </a>
+                </li>
+                                <li>
+                    <a href="comunicados.html">
+                        <i class="ph ph-megaphone" aria-hidden="true"></i>Comunicados                    </a>
+                </li>
+                                <li>
+                    <a href="encuestas.html">
+                        <i class="ph ph-clipboard-text" aria-hidden="true"></i>Encuestas                    </a>
+                </li>
+                                <li>
+                    <a href="eventos.html">
+                        <i class="ph ph-confetti" aria-hidden="true"></i>Eventos                    </a>
+                </li>
+                                <li>
+                    <a href="perfil.html">
+                        <i class="ph ph-user-circle" aria-hidden="true"></i>Mi perfil                    </a>
+                </li>
+                            </ul>
+        </nav>
+        <form class="menu-salir" method="post" action="../login.html" data-salir>            <button type="submit"><i class="ph ph-sign-out" aria-hidden="true"></i>Cerrar sesión</button>
+        </form>
+    </aside>
+    <div class="menu-fondo" data-cerrar-menu hidden></div>
+
+    <div class="app-principal">
+        <header class="barra-superior">
+            <button type="button" class="boton-icono solo-movil" aria-expanded="false" aria-controls="menu-lateral" data-abrir-menu>
+                <i class="ph ph-list" aria-hidden="true"></i>
+                <span class="visualmente-oculto">Abrir menú</span>
+            </button>
+            <div class="barra-titulo">
+                <nav class="migas" aria-label="Ruta de navegación">
+                    <ol>
+                                                <li>Coordinador</li>
+                                                <li><a href="inicio.html">Inicio</a></li>
+                                                <li><span aria-current="page">Reservas</span></li>
+                                            </ol>
+                </nav>
+                <h1>Reservas</h1>
+            </div>
+
+            <div class="barra-usuario">
+                <div class="notificaciones">
+                    <button type="button" class="boton-icono campana" aria-expanded="false" aria-controls="panel-notificaciones" data-alternar-notificaciones>
+                        <i class="ph ph-bell" aria-hidden="true"></i>
+                        <span class="visualmente-oculto">Notificaciones, 1 sin leer</span>
+                        <span class="contador" aria-hidden="true">1</span>                    </button>
+                    <div id="panel-notificaciones" class="panel-notificaciones" hidden>
+                        <div class="panel-cabecera">
+                            <h2>Notificaciones</h2>
+                                                        <form method="post" action="notificaciones.html">                                <input type="hidden" name="accion" value="todas">
+                                <button type="submit" class="enlace">Marcar todas como leídas</button>
+                            </form>
+                                                    </div>
+                                                <ul class="lista-notificaciones">
+                                                        <li class="no-leida">
+                                <span class="visualmente-oculto">Sin leer: </span>                                Hay 1 tutor suspendido con tutorías publicadas (Pedro Saavedra).                                <time datetime="2026-11-30 22:24:43">lun 30 nov 2026, 10:24 p. m.</time>
+                            </li>
+                                                    </ul>
+                                                <a class="panel-pie" href="notificaciones.html">Ver todas</a>
+                    </div>
+                </div>
+
+                <div class="usuario">
+                    <span class="avatar" aria-hidden="true">M</span>
+                    <div class="usuario-datos">
+                        <span class="usuario-nombre">Martha Quintero</span>
+                        <a href="perfil.html">Mi perfil</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main id="contenido" class="contenido" tabindex="-1">
+            <form class="tarjeta filtros filtros-4" method="get" data-autoenviar aria-label="Filtrar reservas">
+    <div class="campo">
+        <label for="estado">Estado</label>
+        <select id="estado" name="estado"><option value="">Todos los estados</option><option value="pendiente">Pendiente</option><option value="confirmada">Confirmada</option><option value="realizada">Realizada</option><option value="cancelada">Cancelada</option><option value="rechazada">Rechazada</option></select>
+    </div>
+    <label class="opcion centrado-vertical"><input type="checkbox" name="impedimentos" value="1"> Solo con impedimento reportado</label>
+    <noscript><button type="submit" class="boton">Filtrar</button></noscript>
+</form>
+
+<div class="tabla-contenedor" role="region" aria-labelledby="cap-reservas" tabindex="0">
+    <table class="tabla-ancha">
+        <caption id="cap-reservas" class="visualmente-oculto">Reservas del programa</caption>
+        <thead>
+            <tr>
+                <th scope="col">Fecha y hora</th>
+                <th scope="col">Estudiante</th>
+                <th scope="col">Materia</th>
+                <th scope="col">Tutor</th>
+                <th scope="col">Estado</th>
+                <th scope="col" class="derecha">Intervención</th>
+            </tr>
+        </thead>
+        <tbody>
+                        <tr>
+                <td>lun 7 dic 2026<span class="celda-secundaria">11:00 a. m.</span></td>
+                <th scope="row">Luis González</th>
+                <td>Cálculo I</td>
+                <td>Laura Méndez</td>
+                <td>
+                    <span class="insignia insignia-pendiente">Pendiente</span>                                    </td>
+                <td class="derecha">
+                                        <button type="button" class="enlace" data-dialogo="dlg-intervenir"
+                            data-datos='{&quot;id&quot;:204,&quot;resumen&quot;:&quot;C\u00e1lculo I \u00b7 lun 7 dic 2026 \u00b7 11:00 a. m. \u2013 12:00 p. m. \u00b7 Luis Gonz\u00e1lez (tutor actual: Laura M\u00e9ndez)&quot;}'>
+                        Intervenir<span class="visualmente-oculto"> en la reserva de Luis González</span>
+                    </button>
+                                    </td>
+            </tr>
+                        <tr>
+                <td>sáb 5 dic 2026<span class="celda-secundaria">9:00 a. m.</span></td>
+                <th scope="row">Ana Morales</th>
+                <td>Programación</td>
+                <td>Juan Castillo</td>
+                <td>
+                    <span class="insignia insignia-pendiente">Pendiente</span>                                    </td>
+                <td class="derecha">
+                                        <button type="button" class="enlace" data-dialogo="dlg-intervenir"
+                            data-datos='{&quot;id&quot;:201,&quot;resumen&quot;:&quot;Programaci\u00f3n \u00b7 s\u00e1b 5 dic 2026 \u00b7 9:00 a. m. \u2013 10:00 a. m. \u00b7 Ana Morales (tutor actual: Juan Castillo)&quot;}'>
+                        Intervenir<span class="visualmente-oculto"> en la reserva de Ana Morales</span>
+                    </button>
+                                    </td>
+            </tr>
+                        <tr>
+                <td>sáb 5 dic 2026<span class="celda-secundaria">9:00 a. m.</span></td>
+                <th scope="row">Luis González</th>
+                <td>Química General</td>
+                <td>Laura Méndez</td>
+                <td>
+                    <span class="insignia insignia-confirmada">Confirmada</span>                                    </td>
+                <td class="derecha">
+                                        <button type="button" class="enlace" data-dialogo="dlg-intervenir"
+                            data-datos='{&quot;id&quot;:210,&quot;resumen&quot;:&quot;Qu\u00edmica General \u00b7 s\u00e1b 5 dic 2026 \u00b7 9:00 a. m. \u2013 10:00 a. m. \u00b7 Luis Gonz\u00e1lez (tutor actual: Laura M\u00e9ndez)&quot;}'>
+                        Intervenir<span class="visualmente-oculto"> en la reserva de Luis González</span>
+                    </button>
+                                    </td>
+            </tr>
+                        <tr>
+                <td>jue 3 dic 2026<span class="celda-secundaria">10:00 a. m.</span></td>
+                <th scope="row">Ana Morales</th>
+                <td>Cálculo I</td>
+                <td>Juan Castillo</td>
+                <td>
+                    <span class="insignia insignia-confirmada">Confirmada</span>                                    </td>
+                <td class="derecha">
+                                        <button type="button" class="enlace" data-dialogo="dlg-intervenir"
+                            data-datos='{&quot;id&quot;:202,&quot;resumen&quot;:&quot;C\u00e1lculo I \u00b7 jue 3 dic 2026 \u00b7 10:00 a. m. \u2013 11:00 a. m. \u00b7 Ana Morales (tutor actual: Juan Castillo)&quot;}'>
+                        Intervenir<span class="visualmente-oculto"> en la reserva de Ana Morales</span>
+                    </button>
+                                    </td>
+            </tr>
+                        <tr>
+                <td>mié 2 dic 2026<span class="celda-secundaria">8:00 a. m.</span></td>
+                <th scope="row">Ana Morales</th>
+                <td>Estadística</td>
+                <td>Juan Castillo</td>
+                <td>
+                    <span class="insignia insignia-confirmada">Confirmada</span>                                    </td>
+                <td class="derecha">
+                                        <button type="button" class="enlace" data-dialogo="dlg-intervenir"
+                            data-datos='{&quot;id&quot;:203,&quot;resumen&quot;:&quot;Estad\u00edstica \u00b7 mi\u00e9 2 dic 2026 \u00b7 8:00 a. m. \u2013 9:00 a. m. \u00b7 Ana Morales (tutor actual: Juan Castillo)&quot;}'>
+                        Intervenir<span class="visualmente-oculto"> en la reserva de Ana Morales</span>
+                    </button>
+                                    </td>
+            </tr>
+                        <tr>
+                <td>lun 30 nov 2026<span class="celda-secundaria">5:00 p. m.</span></td>
+                <th scope="row">Luis González</th>
+                <td>Estadística</td>
+                <td>Juan Castillo</td>
+                <td>
+                    <span class="insignia insignia-confirmada">Confirmada</span>                                    </td>
+                <td class="derecha">
+                                        <button type="button" class="enlace" data-dialogo="dlg-intervenir"
+                            data-datos='{&quot;id&quot;:209,&quot;resumen&quot;:&quot;Estad\u00edstica \u00b7 lun 30 nov 2026 \u00b7 5:00 p. m. \u2013 6:00 p. m. \u00b7 Luis Gonz\u00e1lez (tutor actual: Juan Castillo)&quot;}'>
+                        Intervenir<span class="visualmente-oculto"> en la reserva de Luis González</span>
+                    </button>
+                                    </td>
+            </tr>
+                        <tr>
+                <td>jue 26 nov 2026<span class="celda-secundaria">10:00 a. m.</span></td>
+                <th scope="row">Luis González</th>
+                <td>Química General</td>
+                <td>Laura Méndez</td>
+                <td>
+                    <span class="insignia insignia-realizada">Realizada</span>                                    </td>
+                <td class="derecha">
+                                        <span class="texto-suave">—</span>
+                                    </td>
+            </tr>
+                        <tr>
+                <td>lun 23 nov 2026<span class="celda-secundaria">3:00 p. m.</span></td>
+                <th scope="row">Luis González</th>
+                <td>Programación</td>
+                <td>Juan Castillo</td>
+                <td>
+                    <span class="insignia insignia-rechazada">Rechazada</span>                                    </td>
+                <td class="derecha">
+                                        <span class="texto-suave">—</span>
+                                    </td>
+            </tr>
+                        <tr>
+                <td>lun 23 nov 2026<span class="celda-secundaria">3:00 p. m.</span></td>
+                <th scope="row">Ana Morales</th>
+                <td>Programación</td>
+                <td>Juan Castillo</td>
+                <td>
+                    <span class="insignia insignia-realizada">Realizada</span>                                    </td>
+                <td class="derecha">
+                                        <span class="texto-suave">—</span>
+                                    </td>
+            </tr>
+                        <tr>
+                <td>jue 19 nov 2026<span class="celda-secundaria">11:00 a. m.</span></td>
+                <th scope="row">Ana Morales</th>
+                <td>Cálculo I</td>
+                <td>Juan Castillo</td>
+                <td>
+                    <span class="insignia insignia-realizada">Realizada</span>                                    </td>
+                <td class="derecha">
+                                        <span class="texto-suave">—</span>
+                                    </td>
+            </tr>
+                                </tbody>
+    </table>
+</div>
+
+<dialog id="dlg-intervenir" aria-labelledby="dlg-intervenir-titulo">
+    <form method="post" data-validar>
+        <div class="dialogo-cabecera">
+            <h2 id="dlg-intervenir-titulo">Intervenir reserva</h2>
+            <button type="button" class="boton-icono" data-cerrar-dialogo><i class="ph ph-x" aria-hidden="true"></i><span class="visualmente-oculto">Cerrar</span></button>
+        </div>
+        <div class="dialogo-cuerpo formulario">            <input type="hidden" name="id">
+            <p class="texto-suave" data-llenar="resumen"></p>
+            <fieldset class="campo">
+                <legend>Acción</legend>
+                <div class="opciones-linea">
+                    <label class="opcion"><input type="radio" name="accion" value="reasignar" checked> Reasignar a otro tutor</label>
+                    <label class="opcion"><input type="radio" name="accion" value="cancelar"> Forzar cancelación</label>
+                </div>
+            </fieldset>
+            <div class="campo" data-muestra-si="accion=reasignar">
+                <label for="nuevo-tutor">Nuevo tutor</label>
+                <select id="nuevo-tutor" name="tutor" required><option value="">Elige…</option><option value="3">Juan Castillo</option><option value="7">Laura Méndez</option></select>
+            </div>
+            <div class="campo">
+                <label for="motivo">Motivo de la intervención <span class="obligatorio" aria-hidden="true">*</span></label>
+                <input type="text" id="motivo" name="motivo" maxlength="200" required placeholder="Ej.: Ausencia del tutor original">
+            </div>
+        </div>
+        <div class="dialogo-pie">
+            <button type="button" class="boton boton-claro" data-cerrar-dialogo>Cancelar</button>
+            <button type="submit" class="boton">Aplicar cambios</button>
+        </div>
+    </form>
+</dialog>
+        </main>
+        <footer class="pie-app">
+            <p>Programa de Tutorías Académicas · FISC · Universidad Tecnológica de Panamá</p>
+        </footer>
+    </div>
+</div>
+</body>
+</html>

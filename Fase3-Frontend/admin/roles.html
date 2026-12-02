@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es" data-modo="estatico">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Fase 3: versión estática del frontend (sin base de datos) -->
+    <title>Roles · UTP Tutorías</title>
+    <meta name="description" content="Sistema de Gestión de Tutorías Académicas de la Facultad de Ingeniería de Sistemas Computacionales, UTP.">
+    <meta name="theme-color" content="#4f46e5">
+    <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+    <link rel="stylesheet" href="../assets/css/estilos.css">
+    <script src="../assets/js/app.js" defer></script>
+</head>
+<body class="app">
+<a class="saltar" href="#contenido">Saltar al contenido principal</a>
+
+<div class="app-marco">
+    <aside id="menu-lateral" class="menu-lateral" aria-label="Menú principal">
+        <div class="menu-marca">
+            <span class="logo" aria-hidden="true">UTP</span>
+            <span>UTP Tutorías</span>
+            <button type="button" class="boton-icono solo-movil menu-cerrar" data-cerrar-menu>
+                <i class="ph ph-x" aria-hidden="true"></i>
+                <span class="visualmente-oculto">Cerrar menú</span>
+            </button>
+        </div>
+        <p class="menu-rol">Administrador</p>
+        <nav aria-label="Secciones de administrador">
+            <ul>
+                                <li>
+                    <a href="inicio.html">
+                        <i class="ph ph-house" aria-hidden="true"></i>Inicio                    </a>
+                </li>
+                                <li>
+                    <a href="usuarios.html">
+                        <i class="ph ph-user-gear" aria-hidden="true"></i>Usuarios                    </a>
+                </li>
+                                <li>
+                    <a href="roles.html" aria-current="page">
+                        <i class="ph ph-shield-check" aria-hidden="true"></i>Roles                    </a>
+                </li>
+                                <li>
+                    <a href="catalogos.html">
+                        <i class="ph ph-folder" aria-hidden="true"></i>Catálogos                    </a>
+                </li>
+                                <li>
+                    <a href="parametros.html">
+                        <i class="ph ph-sliders-horizontal" aria-hidden="true"></i>Parámetros                    </a>
+                </li>
+                                <li>
+                    <a href="bitacora.html">
+                        <i class="ph ph-scroll" aria-hidden="true"></i>Bitácoras                    </a>
+                </li>
+                                <li>
+                    <a href="perfil.html">
+                        <i class="ph ph-user-circle" aria-hidden="true"></i>Mi perfil                    </a>
+                </li>
+                            </ul>
+        </nav>
+        <form class="menu-salir" method="post" action="../login.html" data-salir>            <button type="submit"><i class="ph ph-sign-out" aria-hidden="true"></i>Cerrar sesión</button>
+        </form>
+    </aside>
+    <div class="menu-fondo" data-cerrar-menu hidden></div>
+
+    <div class="app-principal">
+        <header class="barra-superior">
+            <button type="button" class="boton-icono solo-movil" aria-expanded="false" aria-controls="menu-lateral" data-abrir-menu>
+                <i class="ph ph-list" aria-hidden="true"></i>
+                <span class="visualmente-oculto">Abrir menú</span>
+            </button>
+            <div class="barra-titulo">
+                <nav class="migas" aria-label="Ruta de navegación">
+                    <ol>
+                                                <li>Administrador</li>
+                                                <li><a href="inicio.html">Inicio</a></li>
+                                                <li><span aria-current="page">Roles</span></li>
+                                            </ol>
+                </nav>
+                <h1>Roles</h1>
+            </div>
+
+            <div class="barra-usuario">
+                <div class="notificaciones">
+                    <button type="button" class="boton-icono campana" aria-expanded="false" aria-controls="panel-notificaciones" data-alternar-notificaciones>
+                        <i class="ph ph-bell" aria-hidden="true"></i>
+                        <span class="visualmente-oculto">Notificaciones</span>
+                                            </button>
+                    <div id="panel-notificaciones" class="panel-notificaciones" hidden>
+                        <div class="panel-cabecera">
+                            <h2>Notificaciones</h2>
+                                                    </div>
+                                                <p class="panel-vacio">No tienes notificaciones.</p>
+                                                <a class="panel-pie" href="notificaciones.html">Ver todas</a>
+                    </div>
+                </div>
+
+                <div class="usuario">
+                    <span class="avatar" aria-hidden="true">R</span>
+                    <div class="usuario-datos">
+                        <span class="usuario-nombre">Rosa Herrera</span>
+                        <a href="perfil.html">Mi perfil</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main id="contenido" class="contenido" tabindex="-1">
+            <section aria-labelledby="titulo-asignar">
+    <div class="cabecera-seccion"><h2 id="titulo-asignar">Asignar rol a trabajadores</h2></div>
+    <div class="tabla-contenedor" role="region" aria-labelledby="cap-trabajadores" tabindex="0">
+        <table class="tabla-ancha">
+            <caption id="cap-trabajadores" class="visualmente-oculto">Trabajadores y su rol</caption>
+            <thead><tr><th scope="col">Trabajador</th><th scope="col">Rol actual</th><th scope="col">Nuevo rol</th></tr></thead>
+            <tbody>
+                                <tr>
+                    <th scope="row" class="celda-principal">Carlos Núñez<span class="celda-secundaria">nuevo@utp.ac.pa</span></th>
+                    <td><span class="insignia insignia-pendiente">Sin rol</span></td>
+                    <td>
+                        <form class="acciones" method="post">                            <input type="hidden" name="id" value="6">
+                            <label class="visualmente-oculto" for="rol-6">Nuevo rol para Carlos Núñez</label>
+                            <select id="rol-6" name="rol" class="ancho-auto"><option value="tutor">Tutor</option><option value="coordinador">Coordinador</option><option value="administrador">Administrador</option><option value="pendiente" selected>Sin rol (pendiente)</option></select>
+                            <button type="submit" class="boton boton-claro boton-pequeno" data-confirmar="¿Cambiar el rol de Carlos Núñez?">Cambiar<span class="visualmente-oculto"> el rol de Carlos Núñez</span></button>
+                        </form>
+                    </td>
+                </tr>
+                                <tr>
+                    <th scope="row" class="celda-principal">Juan Castillo<span class="celda-secundaria">tutor@utp.ac.pa</span></th>
+                    <td>Tutor</td>
+                    <td>
+                        <form class="acciones" method="post">                            <input type="hidden" name="id" value="3">
+                            <label class="visualmente-oculto" for="rol-3">Nuevo rol para Juan Castillo</label>
+                            <select id="rol-3" name="rol" class="ancho-auto"><option value="tutor" selected>Tutor</option><option value="coordinador">Coordinador</option><option value="administrador">Administrador</option><option value="pendiente">Sin rol (pendiente)</option></select>
+                            <button type="submit" class="boton boton-claro boton-pequeno" data-confirmar="¿Cambiar el rol de Juan Castillo?">Cambiar<span class="visualmente-oculto"> el rol de Juan Castillo</span></button>
+                        </form>
+                    </td>
+                </tr>
+                                <tr>
+                    <th scope="row" class="celda-principal">Laura Méndez<span class="celda-secundaria">tutor3@utp.ac.pa</span></th>
+                    <td>Tutor</td>
+                    <td>
+                        <form class="acciones" method="post">                            <input type="hidden" name="id" value="7">
+                            <label class="visualmente-oculto" for="rol-7">Nuevo rol para Laura Méndez</label>
+                            <select id="rol-7" name="rol" class="ancho-auto"><option value="tutor" selected>Tutor</option><option value="coordinador">Coordinador</option><option value="administrador">Administrador</option><option value="pendiente">Sin rol (pendiente)</option></select>
+                            <button type="submit" class="boton boton-claro boton-pequeno" data-confirmar="¿Cambiar el rol de Laura Méndez?">Cambiar<span class="visualmente-oculto"> el rol de Laura Méndez</span></button>
+                        </form>
+                    </td>
+                </tr>
+                                <tr>
+                    <th scope="row" class="celda-principal">Pedro Saavedra<span class="celda-secundaria">tutor2@utp.ac.pa</span></th>
+                    <td>Tutor</td>
+                    <td>
+                        <form class="acciones" method="post">                            <input type="hidden" name="id" value="5">
+                            <label class="visualmente-oculto" for="rol-5">Nuevo rol para Pedro Saavedra</label>
+                            <select id="rol-5" name="rol" class="ancho-auto"><option value="tutor" selected>Tutor</option><option value="coordinador">Coordinador</option><option value="administrador">Administrador</option><option value="pendiente">Sin rol (pendiente)</option></select>
+                            <button type="submit" class="boton boton-claro boton-pequeno" data-confirmar="¿Cambiar el rol de Pedro Saavedra?">Cambiar<span class="visualmente-oculto"> el rol de Pedro Saavedra</span></button>
+                        </form>
+                    </td>
+                </tr>
+                                <tr>
+                    <th scope="row" class="celda-principal">Martha Quintero<span class="celda-secundaria">coord@utp.ac.pa</span></th>
+                    <td>Coordinador</td>
+                    <td>
+                        <form class="acciones" method="post">                            <input type="hidden" name="id" value="2">
+                            <label class="visualmente-oculto" for="rol-2">Nuevo rol para Martha Quintero</label>
+                            <select id="rol-2" name="rol" class="ancho-auto"><option value="tutor">Tutor</option><option value="coordinador" selected>Coordinador</option><option value="administrador">Administrador</option><option value="pendiente">Sin rol (pendiente)</option></select>
+                            <button type="submit" class="boton boton-claro boton-pequeno" data-confirmar="¿Cambiar el rol de Martha Quintero?">Cambiar<span class="visualmente-oculto"> el rol de Martha Quintero</span></button>
+                        </form>
+                    </td>
+                </tr>
+                                <tr>
+                    <th scope="row" class="celda-principal">Rosa Herrera<span class="celda-secundaria">admin@utp.ac.pa</span></th>
+                    <td>Administrador</td>
+                    <td>
+                        <form class="acciones" method="post">                            <input type="hidden" name="id" value="1">
+                            <label class="visualmente-oculto" for="rol-1">Nuevo rol para Rosa Herrera</label>
+                            <select id="rol-1" name="rol" class="ancho-auto"><option value="tutor">Tutor</option><option value="coordinador">Coordinador</option><option value="administrador" selected>Administrador</option><option value="pendiente">Sin rol (pendiente)</option></select>
+                            <button type="submit" class="boton boton-claro boton-pequeno" data-confirmar="¿Cambiar el rol de Rosa Herrera?">Cambiar<span class="visualmente-oculto"> el rol de Rosa Herrera</span></button>
+                        </form>
+                    </td>
+                </tr>
+                            </tbody>
+        </table>
+    </div>
+    <p class="nota">Los estudiantes se registran solos y no aparecen aquí. Cada cambio queda en la bitácora y se notifica a la persona.</p>
+</section>
+
+<section class="espacio-arriba" aria-labelledby="titulo-permisos">
+    <h2 id="titulo-permisos">Permisos de cada rol</h2>
+    <div class="rejilla rejilla-3">
+                <article class="tarjeta">
+            <div class="fila-entre"><h3 class="sin-margen">Estudiante</h3><span class="texto-suave texto-pequeno">2 usuario(s)</span></div>
+            <ul class="permisos espacio-arriba-chico">
+                <li><i class="ph ph-check" aria-hidden="true"></i>Buscar y solicitar tutorías</li><li><i class="ph ph-check" aria-hidden="true"></i>Cancelar solicitudes dentro del plazo</li><li><i class="ph ph-check" aria-hidden="true"></i>Ver su historial y valorar sesiones</li><li><i class="ph ph-check" aria-hidden="true"></i>Responder encuestas e inscribirse en eventos</li>            </ul>
+        </article>
+                <article class="tarjeta">
+            <div class="fila-entre"><h3 class="sin-margen">Tutor</h3><span class="texto-suave texto-pequeno">3 usuario(s)</span></div>
+            <ul class="permisos espacio-arriba-chico">
+                <li><i class="ph ph-check" aria-hidden="true"></i>Publicar y eliminar disponibilidad</li><li><i class="ph ph-check" aria-hidden="true"></i>Aceptar o rechazar solicitudes</li><li><i class="ph ph-check" aria-hidden="true"></i>Registrar el resultado de las sesiones</li><li><i class="ph ph-check" aria-hidden="true"></i>Reportar impedimentos y ver sus valoraciones</li>            </ul>
+        </article>
+                <article class="tarjeta">
+            <div class="fila-entre"><h3 class="sin-margen">Coordinador</h3><span class="texto-suave texto-pequeno">1 usuario(s)</span></div>
+            <ul class="permisos espacio-arriba-chico">
+                <li><i class="ph ph-check" aria-hidden="true"></i>Aprobar, suspender y asignar materias a tutores</li><li><i class="ph ph-check" aria-hidden="true"></i>Supervisar e intervenir reservas</li><li><i class="ph ph-check" aria-hidden="true"></i>Generar y exportar reportes</li><li><i class="ph ph-check" aria-hidden="true"></i>Publicar comunicados, encuestas y eventos</li>            </ul>
+        </article>
+                <article class="tarjeta">
+            <div class="fila-entre"><h3 class="sin-margen">Administrador</h3><span class="texto-suave texto-pequeno">1 usuario(s)</span></div>
+            <ul class="permisos espacio-arriba-chico">
+                <li><i class="ph ph-check" aria-hidden="true"></i>Registrar trabajadores y asignar roles</li><li><i class="ph ph-check" aria-hidden="true"></i>Activar o desactivar cuentas</li><li><i class="ph ph-check" aria-hidden="true"></i>Gestionar catálogos y parámetros</li><li><i class="ph ph-check" aria-hidden="true"></i>Consultar las bitácoras de auditoría</li>            </ul>
+        </article>
+                <article class="tarjeta">
+            <div class="fila-entre"><h3 class="sin-margen">Sin rol (pendiente)</h3><span class="texto-suave texto-pequeno">1 usuario(s)</span></div>
+            <ul class="permisos espacio-arriba-chico">
+                <li><i class="ph ph-check" aria-hidden="true"></i>Sin acceso hasta que el administrador le asigne un rol</li>            </ul>
+        </article>
+            </div>
+</section>
+        </main>
+        <footer class="pie-app">
+            <p>Programa de Tutorías Académicas · FISC · Universidad Tecnológica de Panamá</p>
+        </footer>
+    </div>
+</div>
+</body>
+</html>

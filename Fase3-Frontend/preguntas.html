@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es" data-modo="estatico">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Fase 3: versión estática del frontend (sin base de datos) -->
+    <title>Preguntas frecuentes · UTP Tutorías</title>
+    <meta name="description" content="Sistema de Gestión de Tutorías Académicas de la Facultad de Ingeniería de Sistemas Computacionales, UTP.">
+    <meta name="theme-color" content="#4f46e5">
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+    <link rel="stylesheet" href="assets/css/estilos.css">
+    <script src="assets/js/app.js" defer></script>
+</head>
+<body class="publico">
+<a class="saltar" href="#contenido">Saltar al contenido principal</a>
+
+<header class="cabecera-publica">
+    <div class="contenedor cabecera-fila">
+        <a class="marca" href="index.html">
+            <span class="logo" aria-hidden="true">UTP</span>
+            <span>UTP Tutorías</span>
+        </a>
+        <button type="button" class="boton-icono solo-movil" aria-expanded="false" aria-controls="nav-publica" data-alternar-nav>
+            <i class="ph ph-list" aria-hidden="true"></i>
+            <span class="visualmente-oculto">Abrir menú del sitio</span>
+        </button>
+        <nav id="nav-publica" class="nav-publica" aria-label="Sitio público">
+            <ul>
+                                <li><a href="index.html">Inicio</a></li>
+                                <li><a href="como-funciona.html">¿Cómo funciona?</a></li>
+                                <li><a href="noticias.html">Noticias y eventos</a></li>
+                                <li><a href="acerca.html">Acerca de</a></li>
+                                <li><a href="preguntas.html" aria-current="page">Preguntas frecuentes</a></li>
+                                <li><a href="contacto.html">Contacto</a></li>
+                            </ul>
+            <div class="nav-acciones">
+                                <a class="boton boton-claro" href="login.html">Iniciar sesión</a>
+                <a class="boton" href="registro.html">Crear cuenta</a>
+                            </div>
+        </nav>
+    </div>
+</header>
+
+<main id="contenido" tabindex="-1">
+<div class="contenedor"></div>
+<section class="seccion">
+    <div class="contenedor seccion-angosta">
+        <h1>Preguntas frecuentes</h1>
+        <p class="subtitulo">Si tu duda no aparece aquí, escríbenos desde <a href="contacto.html">Contacto</a>.</p>
+                <details class="pregunta">
+            <summary>¿Quién puede usar la plataforma?</summary>
+            <p>Toda la comunidad universitaria con correo @utp.ac.pa. Los estudiantes se registran solos; a los tutores, coordinadores y administradores los registra el administrador.</p>
+        </details>
+                <details class="pregunta">
+            <summary>¿Puedo cancelar una tutoría?</summary>
+            <p>Sí, desde «Mis solicitudes», hasta 24 horas antes de la sesión. El cupo se libera y se avisa al tutor.</p>
+        </details>
+                <details class="pregunta">
+            <summary>¿Cuántas solicitudes activas puedo tener?</summary>
+            <p>Hasta 4 a la vez, entre pendientes y confirmadas.</p>
+        </details>
+                <details class="pregunta">
+            <summary>¿Qué pasa si el tutor rechaza mi solicitud?</summary>
+            <p>Recibes una notificación con el motivo y puedes elegir otra sesión.</p>
+        </details>
+                <details class="pregunta">
+            <summary>Olvidé mi contraseña</summary>
+            <p>En la pantalla de inicio de sesión usa «¿Olvidaste tu contraseña?» y te llegará un enlace a tu correo institucional.</p>
+        </details>
+                <details class="pregunta">
+            <summary>¿Por qué no puedo entrar después de varios intentos?</summary>
+            <p>Por seguridad, después de tres contraseñas incorrectas seguidas la cuenta queda bloqueada durante cinco minutos.</p>
+        </details>
+            </div>
+</section>
+</main>
+
+<footer class="pie-publico">
+    <div class="contenedor pie-fila">
+        <p>Universidad Tecnológica de Panamá · Facultad de Ingeniería de Sistemas Computacionales</p>
+        <p>Programa de Tutorías Académicas · <a href="contacto.html">tutorias.fisc@utp.ac.pa</a></p>
+    </div>
+</footer>
+</body>
+</html>

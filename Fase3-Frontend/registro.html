@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es" data-modo="estatico">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Fase 3: versión estática del frontend (sin base de datos) -->
+    <title>Crear cuenta de estudiante · UTP Tutorías</title>
+    <meta name="description" content="Sistema de Gestión de Tutorías Académicas de la Facultad de Ingeniería de Sistemas Computacionales, UTP.">
+    <meta name="theme-color" content="#4f46e5">
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+    <link rel="stylesheet" href="assets/css/estilos.css">
+    <script src="assets/js/app.js" defer></script>
+</head>
+<body class="acceso">
+<a class="saltar" href="#contenido">Saltar al formulario</a>
+<main id="contenido" class="acceso-contenedor" tabindex="-1">
+    <div class="acceso-tarjeta">
+        <a class="marca marca-centrada" href="index.html">
+            <span class="logo" aria-hidden="true">UTP</span>
+            <span>UTP Tutorías</span>
+        </a>
+                <h1>Registro de estudiante</h1>
+        <p class="subtitulo texto-suave">Crea tu cuenta para solicitar tutorías</p>
+
+        
+        <form class="formulario" method="post" data-validar>            <div class="rejilla rejilla-2">
+                <div class="campo">
+                    <label for="nombre">Nombre</label>
+                    <input type="text" id="nombre" name="nombre" required maxlength="60" autocomplete="given-name" value="">
+                                    </div>
+                <div class="campo">
+                    <label for="apellido">Apellido</label>
+                    <input type="text" id="apellido" name="apellido" required maxlength="60" autocomplete="family-name" value="">
+                                    </div>
+            </div>
+            <div class="campo">
+                <label for="correo">Correo institucional</label>
+                <input type="email" id="correo" name="correo" required maxlength="120" autocomplete="email" placeholder="nombre.apellido@utp.ac.pa"
+                       pattern=".+@utp\.ac\.pa$" data-mensaje-patron="Usa tu correo que termina en @utp.ac.pa." aria-describedby="ayuda-correo"
+                       value="">
+                <p class="ayuda" id="ayuda-correo">Solo se aceptan cuentas @utp.ac.pa.</p>
+                            </div>
+            <div class="rejilla rejilla-2">
+                <div class="campo">
+                    <label for="carrera">Carrera</label>
+                    <input type="text" id="carrera" name="carrera" maxlength="120" placeholder="Lic. en Ingeniería de Software" value="">
+                </div>
+                <div class="campo">
+                    <label for="semestre">Semestre</label>
+                    <input type="number" id="semestre" name="semestre" min="1" max="12" value="">
+                                    </div>
+            </div>
+            <div class="campo">
+                <label for="contrasena">Contraseña</label>
+                <input type="password" id="contrasena" name="contrasena" required minlength="8" autocomplete="new-password" aria-describedby="ayuda-clave">
+                <p class="ayuda" id="ayuda-clave">Mínimo 8 caracteres.</p>
+                            </div>
+            <div class="campo">
+                <label for="repetir">Repite la contraseña</label>
+                <input type="password" id="repetir" name="repetir" required minlength="8" autocomplete="new-password">
+                            </div>
+            <button type="submit" class="boton boton-exito boton-bloque">Crear mi cuenta</button>
+        </form>
+        <p class="acceso-enlaces">¿Ya tienes cuenta? <a href="login.html">Inicia sesión</a></p>
+        <p class="acceso-volver"><a href="index.html"><i class="ph ph-arrow-left" aria-hidden="true"></i> Volver al sitio público</a></p>
+    </div>
+</main>
+</body>
+</html>

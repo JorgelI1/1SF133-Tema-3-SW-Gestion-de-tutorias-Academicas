@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es" data-modo="estatico">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Fase 3: versión estática del frontend (sin base de datos) -->
+    <title>Eventos · UTP Tutorías</title>
+    <meta name="description" content="Sistema de Gestión de Tutorías Académicas de la Facultad de Ingeniería de Sistemas Computacionales, UTP.">
+    <meta name="theme-color" content="#4f46e5">
+    <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+    <link rel="stylesheet" href="../assets/css/estilos.css">
+    <script src="../assets/js/app.js" defer></script>
+</head>
+<body class="app">
+<a class="saltar" href="#contenido">Saltar al contenido principal</a>
+
+<div class="app-marco">
+    <aside id="menu-lateral" class="menu-lateral" aria-label="Menú principal">
+        <div class="menu-marca">
+            <span class="logo" aria-hidden="true">UTP</span>
+            <span>UTP Tutorías</span>
+            <button type="button" class="boton-icono solo-movil menu-cerrar" data-cerrar-menu>
+                <i class="ph ph-x" aria-hidden="true"></i>
+                <span class="visualmente-oculto">Cerrar menú</span>
+            </button>
+        </div>
+        <p class="menu-rol">Coordinador</p>
+        <nav aria-label="Secciones de coordinador">
+            <ul>
+                                <li>
+                    <a href="inicio.html">
+                        <i class="ph ph-house" aria-hidden="true"></i>Inicio                    </a>
+                </li>
+                                <li>
+                    <a href="reportes.html">
+                        <i class="ph ph-chart-bar" aria-hidden="true"></i>Reportes                    </a>
+                </li>
+                                <li>
+                    <a href="tutores.html">
+                        <i class="ph ph-users-three" aria-hidden="true"></i>Gestión de tutores                    </a>
+                </li>
+                                <li>
+                    <a href="reservas.html">
+                        <i class="ph ph-calendar" aria-hidden="true"></i>Reservas                    </a>
+                </li>
+                                <li>
+                    <a href="comunicados.html">
+                        <i class="ph ph-megaphone" aria-hidden="true"></i>Comunicados                    </a>
+                </li>
+                                <li>
+                    <a href="encuestas.html">
+                        <i class="ph ph-clipboard-text" aria-hidden="true"></i>Encuestas                    </a>
+                </li>
+                                <li>
+                    <a href="eventos.html" aria-current="page">
+                        <i class="ph ph-confetti" aria-hidden="true"></i>Eventos                    </a>
+                </li>
+                                <li>
+                    <a href="perfil.html">
+                        <i class="ph ph-user-circle" aria-hidden="true"></i>Mi perfil                    </a>
+                </li>
+                            </ul>
+        </nav>
+        <form class="menu-salir" method="post" action="../login.html" data-salir>            <button type="submit"><i class="ph ph-sign-out" aria-hidden="true"></i>Cerrar sesión</button>
+        </form>
+    </aside>
+    <div class="menu-fondo" data-cerrar-menu hidden></div>
+
+    <div class="app-principal">
+        <header class="barra-superior">
+            <button type="button" class="boton-icono solo-movil" aria-expanded="false" aria-controls="menu-lateral" data-abrir-menu>
+                <i class="ph ph-list" aria-hidden="true"></i>
+                <span class="visualmente-oculto">Abrir menú</span>
+            </button>
+            <div class="barra-titulo">
+                <nav class="migas" aria-label="Ruta de navegación">
+                    <ol>
+                                                <li>Coordinador</li>
+                                                <li><a href="inicio.html">Inicio</a></li>
+                                                <li><span aria-current="page">Eventos</span></li>
+                                            </ol>
+                </nav>
+                <h1>Eventos</h1>
+            </div>
+
+            <div class="barra-usuario">
+                <div class="notificaciones">
+                    <button type="button" class="boton-icono campana" aria-expanded="false" aria-controls="panel-notificaciones" data-alternar-notificaciones>
+                        <i class="ph ph-bell" aria-hidden="true"></i>
+                        <span class="visualmente-oculto">Notificaciones, 1 sin leer</span>
+                        <span class="contador" aria-hidden="true">1</span>                    </button>
+                    <div id="panel-notificaciones" class="panel-notificaciones" hidden>
+                        <div class="panel-cabecera">
+                            <h2>Notificaciones</h2>
+                                                        <form method="post" action="notificaciones.html">                                <input type="hidden" name="accion" value="todas">
+                                <button type="submit" class="enlace">Marcar todas como leídas</button>
+                            </form>
+                                                    </div>
+                                                <ul class="lista-notificaciones">
+                                                        <li class="no-leida">
+                                <span class="visualmente-oculto">Sin leer: </span>                                Hay 1 tutor suspendido con tutorías publicadas (Pedro Saavedra).                                <time datetime="2026-11-30 22:24:43">lun 30 nov 2026, 10:24 p. m.</time>
+                            </li>
+                                                    </ul>
+                                                <a class="panel-pie" href="notificaciones.html">Ver todas</a>
+                    </div>
+                </div>
+
+                <div class="usuario">
+                    <span class="avatar" aria-hidden="true">M</span>
+                    <div class="usuario-datos">
+                        <span class="usuario-nombre">Martha Quintero</span>
+                        <a href="perfil.html">Mi perfil</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main id="contenido" class="contenido" tabindex="-1">
+            <div class="rejilla disposicion-lateral">
+    <div class="tabla-contenedor" role="region" aria-labelledby="cap-eventos" tabindex="0">
+        <table>
+            <caption id="cap-eventos">Eventos del programa</caption>
+            <thead><tr><th scope="col">Fecha</th><th scope="col">Evento</th><th scope="col">Inscritos</th><th scope="col" class="derecha">Acción</th></tr></thead>
+            <tbody>
+                                <tr>
+                    <td>vie 11 dic 2026<span class="celda-secundaria">12:00 p. m.</span></td>
+                    <th scope="row" class="celda-principal">Charla: cómo preparar un parcial de Física<span class="celda-secundaria">Virtual (Microsoft Teams)</span></th>
+                    <td>0/100</td>
+                    <td class="derecha">
+                        <form method="post">                            <input type="hidden" name="accion" value="eliminar">
+                            <input type="hidden" name="id" value="2">
+                            <button type="submit" class="enlace enlace-peligro" data-confirmar="¿Eliminar «Charla: cómo preparar un parcial de Física»? Se perderán las inscripciones.">Eliminar<span class="visualmente-oculto"> «Charla: cómo preparar un parcial de Física»</span></button>
+                        </form>
+                    </td>
+                </tr>
+                                <tr>
+                    <td>mar 8 dic 2026<span class="celda-secundaria">5:00 p. m.</span></td>
+                    <th scope="row" class="celda-principal">Taller: técnicas de estudio<span class="celda-secundaria">Edificio 1 · Auditorio</span></th>
+                    <td>1/40</td>
+                    <td class="derecha">
+                        <form method="post">                            <input type="hidden" name="accion" value="eliminar">
+                            <input type="hidden" name="id" value="1">
+                            <button type="submit" class="enlace enlace-peligro" data-confirmar="¿Eliminar «Taller: técnicas de estudio»? Se perderán las inscripciones.">Eliminar<span class="visualmente-oculto"> «Taller: técnicas de estudio»</span></button>
+                        </form>
+                    </td>
+                </tr>
+                                            </tbody>
+        </table>
+    </div>
+
+    <form class="tarjeta formulario" method="post" data-validar aria-labelledby="titulo-nuevo">
+        <h2 id="titulo-nuevo">Nuevo evento</h2>        <div class="campo">
+            <label for="titulo">Título</label>
+            <input type="text" id="titulo" name="titulo" required maxlength="120" value="">
+                    </div>
+        <div class="rejilla rejilla-2">
+            <div class="campo">
+                <label for="fecha">Fecha</label>
+                <input type="date" id="fecha" name="fecha" required min="2026-12-01" value="">
+                            </div>
+            <div class="campo">
+                <label for="hora">Hora</label>
+                <input type="time" id="hora" name="hora" required value="">
+                            </div>
+        </div>
+        <div class="rejilla rejilla-2">
+            <div class="campo">
+                <label for="lugar">Lugar</label>
+                <input type="text" id="lugar" name="lugar" required maxlength="120" value="">
+                            </div>
+            <div class="campo">
+                <label for="cupo">Cupo</label>
+                <input type="number" id="cupo" name="cupo" required min="1" max="1000" value="30">
+                            </div>
+        </div>
+        <div class="campo">
+            <label for="descripcion">Descripción</label>
+            <textarea id="descripcion" name="descripcion" rows="3" maxlength="500"></textarea>
+        </div>
+        <button type="submit" class="boton"><i class="ph ph-plus" aria-hidden="true"></i>Publicar evento</button>
+    </form>
+</div>
+        </main>
+        <footer class="pie-app">
+            <p>Programa de Tutorías Académicas · FISC · Universidad Tecnológica de Panamá</p>
+        </footer>
+    </div>
+</div>
+</body>
+</html>

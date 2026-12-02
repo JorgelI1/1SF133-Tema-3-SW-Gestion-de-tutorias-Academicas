@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es" data-modo="estatico">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Fase 3: versión estática del frontend (sin base de datos) -->
+    <title>Iniciar sesión · UTP Tutorías</title>
+    <meta name="description" content="Sistema de Gestión de Tutorías Académicas de la Facultad de Ingeniería de Sistemas Computacionales, UTP.">
+    <meta name="theme-color" content="#4f46e5">
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+    <link rel="stylesheet" href="assets/css/estilos.css">
+    <script src="assets/js/app.js" defer></script>
+</head>
+<body class="acceso">
+<a class="saltar" href="#contenido">Saltar al formulario</a>
+<main id="contenido" class="acceso-contenedor" tabindex="-1">
+    <div class="acceso-tarjeta">
+        <a class="marca marca-centrada" href="index.html">
+            <span class="logo" aria-hidden="true">UTP</span>
+            <span>UTP Tutorías</span>
+        </a>
+                <h1>Iniciar sesión</h1>
+        <p class="subtitulo texto-suave">Ingresa con tu correo institucional</p>
+
+        
+        <form class="formulario" method="post" data-validar data-login>            <div class="campo">
+                <label for="correo">Correo UTP</label>
+                <input type="email" id="correo" name="correo" required autocomplete="username" placeholder="nombre.apellido@utp.ac.pa" value="">
+            </div>
+            <div class="campo">
+                <label for="contrasena">Contraseña</label>
+                <input type="password" id="contrasena" name="contrasena" required autocomplete="current-password">
+            </div>
+            <p class="fila-derecha"><a href="recuperar.html">¿Olvidaste tu contraseña?</a></p>
+            <button type="submit" class="boton boton-bloque">Iniciar sesión</button>
+        </form>
+
+        <p class="acceso-enlaces">¿Eres estudiante y no tienes cuenta? <a href="registro.html">Regístrate aquí</a></p>
+
+        <div class="cuentas-prueba">
+            <p>Cuentas de prueba (contraseña <strong>tutoria123</strong>). Toca una para llenar el formulario:</p>
+            <ul>
+                                <li><button type="button" data-cuenta="estudiante@utp.ac.pa">Estudiante</button></li>
+                                <li><button type="button" data-cuenta="tutor@utp.ac.pa">Tutor</button></li>
+                                <li><button type="button" data-cuenta="coord@utp.ac.pa">Coordinador</button></li>
+                                <li><button type="button" data-cuenta="admin@utp.ac.pa">Administrador</button></li>
+                            </ul>
+        </div>
+        <p class="acceso-volver"><a href="index.html"><i class="ph ph-arrow-left" aria-hidden="true"></i> Volver al sitio público</a></p>
+    </div>
+</main>
+</body>
+</html>

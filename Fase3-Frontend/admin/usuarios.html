@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es" data-modo="estatico">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Fase 3: versión estática del frontend (sin base de datos) -->
+    <title>Usuarios · UTP Tutorías</title>
+    <meta name="description" content="Sistema de Gestión de Tutorías Académicas de la Facultad de Ingeniería de Sistemas Computacionales, UTP.">
+    <meta name="theme-color" content="#4f46e5">
+    <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+    <link rel="stylesheet" href="../assets/css/estilos.css">
+    <script src="../assets/js/app.js" defer></script>
+</head>
+<body class="app">
+<a class="saltar" href="#contenido">Saltar al contenido principal</a>
+
+<div class="app-marco">
+    <aside id="menu-lateral" class="menu-lateral" aria-label="Menú principal">
+        <div class="menu-marca">
+            <span class="logo" aria-hidden="true">UTP</span>
+            <span>UTP Tutorías</span>
+            <button type="button" class="boton-icono solo-movil menu-cerrar" data-cerrar-menu>
+                <i class="ph ph-x" aria-hidden="true"></i>
+                <span class="visualmente-oculto">Cerrar menú</span>
+            </button>
+        </div>
+        <p class="menu-rol">Administrador</p>
+        <nav aria-label="Secciones de administrador">
+            <ul>
+                                <li>
+                    <a href="inicio.html">
+                        <i class="ph ph-house" aria-hidden="true"></i>Inicio                    </a>
+                </li>
+                                <li>
+                    <a href="usuarios.html" aria-current="page">
+                        <i class="ph ph-user-gear" aria-hidden="true"></i>Usuarios                    </a>
+                </li>
+                                <li>
+                    <a href="roles.html">
+                        <i class="ph ph-shield-check" aria-hidden="true"></i>Roles                    </a>
+                </li>
+                                <li>
+                    <a href="catalogos.html">
+                        <i class="ph ph-folder" aria-hidden="true"></i>Catálogos                    </a>
+                </li>
+                                <li>
+                    <a href="parametros.html">
+                        <i class="ph ph-sliders-horizontal" aria-hidden="true"></i>Parámetros                    </a>
+                </li>
+                                <li>
+                    <a href="bitacora.html">
+                        <i class="ph ph-scroll" aria-hidden="true"></i>Bitácoras                    </a>
+                </li>
+                                <li>
+                    <a href="perfil.html">
+                        <i class="ph ph-user-circle" aria-hidden="true"></i>Mi perfil                    </a>
+                </li>
+                            </ul>
+        </nav>
+        <form class="menu-salir" method="post" action="../login.html" data-salir>            <button type="submit"><i class="ph ph-sign-out" aria-hidden="true"></i>Cerrar sesión</button>
+        </form>
+    </aside>
+    <div class="menu-fondo" data-cerrar-menu hidden></div>
+
+    <div class="app-principal">
+        <header class="barra-superior">
+            <button type="button" class="boton-icono solo-movil" aria-expanded="false" aria-controls="menu-lateral" data-abrir-menu>
+                <i class="ph ph-list" aria-hidden="true"></i>
+                <span class="visualmente-oculto">Abrir menú</span>
+            </button>
+            <div class="barra-titulo">
+                <nav class="migas" aria-label="Ruta de navegación">
+                    <ol>
+                                                <li>Administrador</li>
+                                                <li><a href="inicio.html">Inicio</a></li>
+                                                <li><span aria-current="page">Usuarios</span></li>
+                                            </ol>
+                </nav>
+                <h1>Usuarios</h1>
+            </div>
+
+            <div class="barra-usuario">
+                <div class="notificaciones">
+                    <button type="button" class="boton-icono campana" aria-expanded="false" aria-controls="panel-notificaciones" data-alternar-notificaciones>
+                        <i class="ph ph-bell" aria-hidden="true"></i>
+                        <span class="visualmente-oculto">Notificaciones</span>
+                                            </button>
+                    <div id="panel-notificaciones" class="panel-notificaciones" hidden>
+                        <div class="panel-cabecera">
+                            <h2>Notificaciones</h2>
+                                                    </div>
+                                                <p class="panel-vacio">No tienes notificaciones.</p>
+                                                <a class="panel-pie" href="notificaciones.html">Ver todas</a>
+                    </div>
+                </div>
+
+                <div class="usuario">
+                    <span class="avatar" aria-hidden="true">R</span>
+                    <div class="usuario-datos">
+                        <span class="usuario-nombre">Rosa Herrera</span>
+                        <a href="perfil.html">Mi perfil</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main id="contenido" class="contenido" tabindex="-1">
+            <div class="rejilla disposicion-lateral">
+    <section aria-labelledby="titulo-usuarios">
+        <h2 id="titulo-usuarios" class="visualmente-oculto">Lista de usuarios</h2>
+        <form class="tarjeta filtros filtros-4" method="get" role="search" aria-label="Buscar usuarios">
+            <div class="campo"><label for="q">Buscar</label><input type="search" id="q" name="q" placeholder="Nombre, correo o cédula" value=""></div>
+            <div class="campo"><label for="rol">Rol</label><select id="rol" name="rol"><option value="">Todos los roles</option><option value="estudiante">Estudiante</option><option value="tutor">Tutor</option><option value="coordinador">Coordinador</option><option value="administrador">Administrador</option><option value="pendiente">Sin rol (pendiente)</option></select></div>
+            <div><button type="submit" class="boton">Filtrar</button></div>
+        </form>
+        <div class="tabla-contenedor" role="region" aria-labelledby="cap-usuarios" tabindex="0">
+            <table class="tabla-ancha">
+                <caption id="cap-usuarios">8 usuario(s)</caption>
+                <thead><tr><th scope="col">Nombre</th><th scope="col">Correo institucional</th><th scope="col">Rol</th><th scope="col">Cuenta</th><th scope="col" class="derecha">Acción</th></tr></thead>
+                <tbody>
+                                        <tr>
+                        <th scope="row" class="celda-principal">Ana Morales</th>
+                        <td>estudiante@utp.ac.pa</td>
+                        <td>Estudiante</td>
+                        <td>
+                            <span class="insignia insignia-activa">Activa</span>
+                                                    </td>
+                        <td class="derecha"><a href="usuarios-4.html">Editar<span class="visualmente-oculto"> a Ana Morales</span></a></td>
+                    </tr>
+                                        <tr>
+                        <th scope="row" class="celda-principal">Carlos Núñez<span class="celda-secundaria">8-990-4411</span></th>
+                        <td>nuevo@utp.ac.pa</td>
+                        <td>Sin rol (pendiente)</td>
+                        <td>
+                            <span class="insignia insignia-activa">Activa</span>
+                                                    </td>
+                        <td class="derecha"><a href="usuarios-6.html">Editar<span class="visualmente-oculto"> a Carlos Núñez</span></a></td>
+                    </tr>
+                                        <tr>
+                        <th scope="row" class="celda-principal">Juan Castillo<span class="celda-secundaria">8-912-3345</span></th>
+                        <td>tutor@utp.ac.pa</td>
+                        <td>Tutor</td>
+                        <td>
+                            <span class="insignia insignia-activa">Activa</span>
+                                                    </td>
+                        <td class="derecha"><a href="usuarios-3.html">Editar<span class="visualmente-oculto"> a Juan Castillo</span></a></td>
+                    </tr>
+                                        <tr>
+                        <th scope="row" class="celda-principal">Laura Méndez<span class="celda-secundaria">8-877-5521</span></th>
+                        <td>tutor3@utp.ac.pa</td>
+                        <td>Tutor</td>
+                        <td>
+                            <span class="insignia insignia-activa">Activa</span>
+                                                    </td>
+                        <td class="derecha"><a href="usuarios-7.html">Editar<span class="visualmente-oculto"> a Laura Méndez</span></a></td>
+                    </tr>
+                                        <tr>
+                        <th scope="row" class="celda-principal">Luis González</th>
+                        <td>estudiante2@utp.ac.pa</td>
+                        <td>Estudiante</td>
+                        <td>
+                            <span class="insignia insignia-activa">Activa</span>
+                                                    </td>
+                        <td class="derecha"><a href="usuarios-8.html">Editar<span class="visualmente-oculto"> a Luis González</span></a></td>
+                    </tr>
+                                        <tr>
+                        <th scope="row" class="celda-principal">Martha Quintero<span class="celda-secundaria">8-701-2290</span></th>
+                        <td>coord@utp.ac.pa</td>
+                        <td>Coordinador</td>
+                        <td>
+                            <span class="insignia insignia-activa">Activa</span>
+                                                    </td>
+                        <td class="derecha"><a href="usuarios-2.html">Editar<span class="visualmente-oculto"> a Martha Quintero</span></a></td>
+                    </tr>
+                                        <tr>
+                        <th scope="row" class="celda-principal">Pedro Saavedra<span class="celda-secundaria">4-760-1188</span></th>
+                        <td>tutor2@utp.ac.pa</td>
+                        <td>Tutor</td>
+                        <td>
+                            <span class="insignia insignia-activa">Activa</span>
+                                                    </td>
+                        <td class="derecha"><a href="usuarios-5.html">Editar<span class="visualmente-oculto"> a Pedro Saavedra</span></a></td>
+                    </tr>
+                                        <tr>
+                        <th scope="row" class="celda-principal">Rosa Herrera<span class="celda-secundaria">8-845-1120</span></th>
+                        <td>admin@utp.ac.pa</td>
+                        <td>Administrador</td>
+                        <td>
+                            <span class="insignia insignia-activa">Activa</span>
+                                                    </td>
+                        <td class="derecha"><a href="usuarios-1.html">Editar<span class="visualmente-oculto"> a Rosa Herrera</span></a></td>
+                    </tr>
+                                                        </tbody>
+            </table>
+        </div>
+    </section>
+
+    <form class="tarjeta formulario" method="post" data-validar aria-labelledby="titulo-registrar">
+        <h2 id="titulo-registrar">Registrar trabajador</h2>
+        <p class="texto-suave texto-pequeno">Para tutores, coordinadores y administradores. La cuenta queda «Sin rol» hasta que le asignes uno.</p>        <input type="hidden" name="accion" value="registrar">
+        <div class="rejilla rejilla-2">
+            <div class="campo"><label for="nombre">Nombre</label><input type="text" id="nombre" name="nombre" required maxlength="60" value=""></div>
+            <div class="campo"><label for="apellido">Apellido</label><input type="text" id="apellido" name="apellido" required maxlength="60" value=""></div>
+        </div>
+                <div class="campo">
+            <label for="cedula">Cédula</label>
+            <input type="text" id="cedula" name="cedula" required maxlength="20" placeholder="8-123-4567" value="">
+                    </div>
+        <div class="campo">
+            <label for="correo">Correo institucional</label>
+            <input type="email" id="correo" name="correo" required maxlength="120" placeholder="nombre.apellido@utp.ac.pa" value="">
+                    </div>
+        <button type="submit" class="boton"><i class="ph ph-user-plus" aria-hidden="true"></i>Registrar</button>
+    </form>
+</div>
+        </main>
+        <footer class="pie-app">
+            <p>Programa de Tutorías Académicas · FISC · Universidad Tecnológica de Panamá</p>
+        </footer>
+    </div>
+</div>
+</body>
+</html>
