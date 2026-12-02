@@ -2,7 +2,7 @@
 
 Prototipo interactivo de la Fase 2 (Ingeniería Web · Tema 3 · Grupo 1SF133).
 
-**Prototipo en línea:** https://jorgeli1.github.io/Prototipo-Gestion-de-tutorias-academicas/
+**Prototipo en línea:** https://jorgeli1.github.io/1SF133-Tema-3-SW-Gestion-de-tutorias-Academicas/
 
 
 Abre `index.html` en el navegador (necesita internet para Tailwind, la fuente Inter y los íconos).
